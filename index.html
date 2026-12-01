@@ -3,19 +3,143 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>e-rapor semester 1 Tahun Ajaran 2026/2027</title>
-  <title>Kalau Linknya off, Japri</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Mohon Tunggu</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #f4f7fb;
+      color: #172033;
+      font-family: system-ui, sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 24px;
+      text-align: center;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(23, 32, 51, 0.08);
+    }
+
+    .spinner {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 24px;
+      border: 5px solid #dbe6fa;
+      border-top-color: #2563eb;
+      border-radius: 50%;
+      animation: berputar 0.8s linear infinite;
+    }
+
+    h1 { font-size: 24px; }
+    p { color: #475569; line-height: 1.6; }
+    a { color: #1d4ed8; }
+    [hidden] { display: none !important; }
+
+    @keyframes berputar {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; }
+    }
+  </style>
 </head>
+
 <body>
-  <p>Sabar bang...</p>
-  <a id="lanjut">Klik di sini jika belum dialihkan</a>
+  <main class="card">
+    <div id="spinner" class="spinner" aria-hidden="true" hidden></div>
+    <h1 id="judul">Mohon tunggu sebentar…</h1>
+    <p id="status" role="status" aria-live="polite" aria-atomic="true">
+      Menyiapkan halaman tujuan.
+    </p>
+    <a id="lanjut" hidden rel="noreferrer">Buka halaman tujuan</a>
+    <noscript>
+      <p>Aktifkan JavaScript untuk membuka tautan tujuan.</p>
+    </noscript>
+  </main>
 
   <script>
-    // Ganti dengan link tujuan Anda
-    const tujuan = "https://exercises-efficiently-event-second.trycloudflare.com";
+    // GANTI dengan link tujuan Anda, diawali https://
+    const URL_TUJUAN = "https://believe-mozilla-measured-arising.trycloudflare.com";
 
-    document.getElementById("lanjut").href = tujuan;
-    window.location.replace(tujuan);
+    const DELAY_MS = 5000; // 5 detik
+
+    const judul = document.getElementById("judul");
+    const status = document.getElementById("status");
+    const spinner = document.getElementById("spinner");
+    const lanjut = document.getElementById("lanjut");
+
+    try {
+      const tujuan = new URL(URL_TUJUAN);
+
+      if (
+        !["https:", "http:"].includes(tujuan.protocol) ||
+        tujuan.username ||
+        tujuan.password
+      ) {
+        throw new Error("Alamat tujuan tidak valid.");
+      }
+
+      // Hindari redirect berulang ke halaman yang sama.
+      const asal = new URL(window.location.href);
+      const halaman = url => url.pathname.replace(/\/index\.html$/, "/");
+
+      if (
+        tujuan.origin === asal.origin &&
+        halaman(tujuan) === halaman(asal)
+      ) {
+        throw new Error("Tujuan mengarah ke halaman ini.");
+      }
+
+      lanjut.href = tujuan.href;
+      spinner.hidden = false;
+      status.textContent = "Anda akan dialihkan dalam 5 detik…";
+
+      const batasWaktu = performance.now() + DELAY_MS;
+
+      const penghitung = setInterval(() => {
+        const sisa = Math.max(
+          0,
+          Math.ceil((batasWaktu - performance.now()) / 1000)
+        );
+
+        const pesan = `Anda akan dialihkan dalam ${sisa} detik…`;
+
+        if (sisa > 0 && status.textContent !== pesan) {
+          status.textContent = pesan;
+        }
+      }, 100);
+
+      setTimeout(() => {
+        clearInterval(penghitung);
+        judul.textContent = "Membuka halaman tujuan…";
+        status.textContent = "Jika belum terbuka, klik tautan di bawah.";
+        lanjut.hidden = false;
+
+        try {
+          window.location.replace(tujuan.href);
+        } catch {
+          spinner.hidden = true;
+          status.textContent = "Klik tautan di bawah untuk melanjutkan.";
+        }
+      }, DELAY_MS);
+
+    } catch {
+      spinner.hidden = true;
+      judul.textContent = "Tautan belum tersedia";
+      status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
+    }
   </script>
 </body>
 </html>
