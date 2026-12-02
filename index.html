@@ -96,22 +96,6 @@
       margin-bottom: 14px;
     }
 
-    /* Titik-titik tiga bergerak pada teks status saat aktif */
-    .titik-gerak::after {
-      content: "";
-      display: inline-block;
-      width: 1.4em;
-      text-align: left;
-      animation: titikTiga 1.2s steps(4, end) infinite;
-    }
-
-    @keyframes titikTiga {
-      0%   { content: ""; }
-      25%  { content: "."; }
-      50%  { content: ".."; }
-      75%, 100% { content: "..."; }
-    }
-
     /* Efek loading klasik: garis bar berjalan di bawah status */
     .classic-bar {
       width: 180px;
@@ -155,7 +139,6 @@
 
     @media (prefers-reduced-motion: reduce) {
       .zkhrf-box,
-      .titik-gerak::after,
       .classic-bar::before {
         animation: none;
       }
@@ -222,12 +205,10 @@
       spinner.hidden = false;
       classicBar.hidden = false;
       judul.textContent = "Mohon menunggu";
-      status.classList.add("titik-gerak");
       status.textContent = "Sedang menyiapkan alamat tujuan";
 
       setTimeout(() => {
         judul.textContent = "Membuka halaman tujuan";
-        status.classList.remove("titik-gerak");
         status.textContent = "Jika belum terbuka, klik tautan di bawah.";
         classicBar.hidden = true;
         lanjut.hidden = false;
@@ -242,7 +223,6 @@
     } catch {
       spinner.hidden = false;
       classicBar.hidden = true;
-      status.classList.remove("titik-gerak");
       judul.textContent = "Tautan belum tersedia";
       status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
     }
