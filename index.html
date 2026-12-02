@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>E-Rapor-SMT1-2026-SDIA</title>
 
   <style>
@@ -172,6 +175,8 @@
     const URL_TUJUAN = "tempel_link_disini";
 
     const DELAY_MS = 10000; // 10 detik (tanpa hitung mundur)
+    const TAMBAH_CACHE_BUSTER = true;
+    const CEK_UPDATE_HALAMAN = true;
 
     const judul = document.getElementById("judul");
     const status = document.getElementById("status");
@@ -179,53 +184,106 @@
     const classicBar = document.getElementById("classicBar");
     const lanjut = document.getElementById("lanjut");
 
-    try {
-      const tujuan = new URL(URL_TUJUAN);
+    function siapkanUrlTujuan(rawUrl) {
+      const parsed = new URL(rawUrl);
 
       if (
-        !["https:", "http:"].includes(tujuan.protocol) ||
-        tujuan.username ||
-        tujuan.password
+        !["https:", "http:"].includes(parsed.protocol) ||
+        parsed.username ||
+        parsed.password
       ) {
         throw new Error("Alamat tujuan tidak valid.");
       }
 
-      // Hindari redirect berulang ke halaman yang sama.
       const asal = new URL(window.location.href);
       const halaman = url => url.pathname.replace(/\/index\.html$/, "/");
 
       if (
-        tujuan.origin === asal.origin &&
-        halaman(tujuan) === halaman(asal)
+        parsed.origin === asal.origin &&
+        halaman(parsed) === halaman(asal)
       ) {
         throw new Error("Tujuan mengarah ke halaman ini.");
       }
 
-      lanjut.href = tujuan.href;
-      spinner.hidden = false;
-      classicBar.hidden = false;
-      judul.textContent = "Mohon menunggu";
-      status.textContent = "Sedang menyiapkan alamat tujuan";
+      if (TAMBAH_CACHE_BUSTER) {
+        parsed.searchParams.set("_cb", Date.now().toString());
+      }
 
-      setTimeout(() => {
-        judul.textContent = "Membuka halaman tujuan";
-        status.textContent = "Jika belum terbuka, klik tautan di bawah.";
-        classicBar.hidden = true;
-        lanjut.hidden = false;
-
-        try {
-          window.location.replace(tujuan.href);
-        } catch {
-          status.textContent = "Klik tautan di bawah untuk melanjutkan.";
-        }
-      }, DELAY_MS);
-
-    } catch {
-      spinner.hidden = false;
-      classicBar.hidden = true;
-      judul.textContent = "Tautan belum tersedia";
-      status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
+      return parsed;
     }
+
+    async function cekDanSinkronkanHalamanTerbaru() {
+      if (!CEK_UPDATE_HALAMAN || window.location.protocol === "file:") {
+        return false;
+      }
+
+      const currentUrl = new URL(window.location.href);
+      if (currentUrl.searchParams.has("_sync")) {
+        return false;
+      }
+
+      try {
+        const probeUrl = new URL(window.location.href);
+        probeUrl.searchParams.delete("_sync");
+        probeUrl.searchParams.set("_ver", Date.now().toString());
+
+        const res = await fetch(probeUrl.href, {
+          method: "GET",
+          cache: "no-store",
+          referrerPolicy: "no-referrer"
+        });
+
+        if (!res.ok) return false;
+
+        const htmlTerbaru = await res.text();
+        const match = htmlTerbaru.match(/const\s+URL_TUJUAN\s*=\s*["']([^"']*)["']/);
+        const urlBaruDiServer = match ? match[1].trim() : "";
+
+        if (urlBaruDiServer && urlBaruDiServer !== URL_TUJUAN.trim()) {
+          currentUrl.searchParams.set("_sync", Date.now().toString());
+          window.location.replace(currentUrl.href);
+          return true;
+        }
+      } catch {
+        // Jika gagal cek (misalnya offline/blokir), lanjutkan dengan URL yang ada
+      }
+
+      return false;
+    }
+
+    (async () => {
+      const sedangSinkron = await cekDanSinkronkanHalamanTerbaru();
+      if (sedangSinkron) return;
+
+      try {
+        const tujuan = siapkanUrlTujuan(URL_TUJUAN);
+
+        lanjut.href = tujuan.href;
+        spinner.hidden = false;
+        classicBar.hidden = false;
+        judul.textContent = "Mohon menunggu";
+        status.textContent = "Sedang menyiapkan alamat tujuan";
+
+        setTimeout(() => {
+          judul.textContent = "Membuka halaman tujuan";
+          status.textContent = "Jika belum terbuka, klik tautan di bawah.";
+          classicBar.hidden = true;
+          lanjut.hidden = false;
+
+          try {
+            window.location.replace(tujuan.href);
+          } catch {
+            status.textContent = "Klik tautan di bawah untuk melanjutkan.";
+          }
+        }, DELAY_MS);
+
+      } catch {
+        spinner.hidden = false;
+        classicBar.hidden = true;
+        judul.textContent = "Tautan belum tersedia";
+        status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
+      }
+    })();
   </script>
 </body>
 </html>
