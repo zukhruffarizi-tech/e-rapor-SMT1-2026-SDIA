@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>E-Rapor-SMT1-26-SDIA</title>
+  <title>E-Rapor-SMT1-2026-SDIA</title>
 
   <style>
     * {
@@ -40,7 +40,7 @@
       justify-content: center;
       align-items: center;
       gap: 8px;
-      margin: 0 auto 28px;
+      margin: 0 auto 24px;
       min-height: 54px;
     }
 
@@ -93,7 +93,49 @@
     p {
       color: #475569;
       line-height: 1.6;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    /* Titik-titik tiga bergerak pada teks status saat aktif */
+    .titik-gerak::after {
+      content: "";
+      display: inline-block;
+      width: 1.4em;
+      text-align: left;
+      animation: titikTiga 1.2s steps(4, end) infinite;
+    }
+
+    @keyframes titikTiga {
+      0%   { content: ""; }
+      25%  { content: "."; }
+      50%  { content: ".."; }
+      75%, 100% { content: "..."; }
+    }
+
+    /* Efek loading klasik: garis bar berjalan di bawah status */
+    .classic-bar {
+      width: 180px;
+      height: 5px;
+      margin: 0 auto 18px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .classic-bar::before {
+      content: "";
+      display: block;
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+      animation: jalanBar 1.35s ease-in-out infinite;
+    }
+
+    @keyframes jalanBar {
+      0%   { transform: translateX(-110%); }
+      50%  { transform: translateX(130%); }
+      100% { transform: translateX(250%); }
     }
 
     a {
@@ -112,7 +154,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .zkhrf-box {
+      .zkhrf-box,
+      .titik-gerak::after,
+      .classic-bar::before {
         animation: none;
       }
     }
@@ -121,7 +165,7 @@
 
 <body>
   <main class="card">
-    <div id="spinner" class="zkhrf-loader" aria-hidden="true" hidden>
+    <div id="spinner" class="zkhrf-loader" aria-hidden="true">
       <div class="zkhrf-box">z</div>
       <div class="zkhrf-box">k</div>
       <div class="zkhrf-box">h</div>
@@ -129,10 +173,11 @@
       <div class="zkhrf-box">f</div>
     </div>
 
-    <h1 id="judul">Mohon tunggu sebentar…</h1>
+    <h1 id="judul">Mohon tunggu</h1>
     <p id="status" role="status" aria-live="polite" aria-atomic="true">
-      Menyiapkan halaman tujuan.
+      Menyiapkan halaman tujuan
     </p>
+    <div id="classicBar" class="classic-bar" aria-hidden="true" hidden></div>
     <a id="lanjut" hidden rel="noreferrer">Buka halaman tujuan</a>
     <noscript>
       <p>Aktifkan JavaScript untuk membuka tautan tujuan.</p>
@@ -143,11 +188,12 @@
     // GANTI dengan link tujuan Anda, diawali https://
     const URL_TUJUAN = "https://lucy-hotel-give-previously.trycloudflare.com";
 
-    const DELAY_MS = 10000; // 8 detik (tanpa hitung mundur)
+    const DELAY_MS = 10000; // 10 detik (tanpa hitung mundur)
 
     const judul = document.getElementById("judul");
     const status = document.getElementById("status");
     const spinner = document.getElementById("spinner");
+    const classicBar = document.getElementById("classicBar");
     const lanjut = document.getElementById("lanjut");
 
     try {
@@ -174,11 +220,16 @@
 
       lanjut.href = tujuan.href;
       spinner.hidden = false;
-      status.textContent = "Menyiapkan halaman tujuan…";
+      classicBar.hidden = false;
+      judul.textContent = "Mohon menunggu";
+      status.classList.add("titik-gerak");
+      status.textContent = "Sedang menyiapkan alamat tujuan";
 
       setTimeout(() => {
-        judul.textContent = "Membuka halaman tujuan…";
+        judul.textContent = "Membuka halaman tujuan";
+        status.classList.remove("titik-gerak");
         status.textContent = "Jika belum terbuka, klik tautan di bawah.";
+        classicBar.hidden = true;
         lanjut.hidden = false;
 
         try {
@@ -190,6 +241,8 @@
 
     } catch {
       spinner.hidden = false;
+      classicBar.hidden = true;
+      status.classList.remove("titik-gerak");
       judul.textContent = "Tautan belum tersedia";
       status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
     }
