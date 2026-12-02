@@ -5,19 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>Mohon Tunggu</title>
+  <title>E-Rapor-SMT1-2026-SDIA</title>
 
   <style>
-    :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #172033;
-      --subtext: #475569;
-      --size: 38px;
-      --gap: 6px;
-      --step: 44px; /* --size + --gap */
-    }
-
     * {
       margin: 0;
       padding: 0;
@@ -29,8 +19,8 @@
       display: grid;
       place-items: center;
       padding: 24px;
-      background: var(--bg);
-      color: var(--text);
+      background: #f4f7fb;
+      color: #172033;
       font-family: system-ui, -apple-system, sans-serif;
     }
 
@@ -39,150 +29,104 @@
       max-width: 420px;
       padding: 40px 24px;
       text-align: center;
-      background: var(--card);
+      background: #ffffff;
       border-radius: 20px;
       box-shadow: 0 12px 40px rgba(23, 32, 51, 0.08);
     }
 
-    /* Grid rapi: 4 kolom atas + 1 kotak di bawah kolom ke-2 */
-    .loadingspinner {
-      position: relative;
-      width: calc(var(--step) * 4 - var(--gap)); /* 170px */
-      height: calc(var(--step) * 2 - var(--gap)); /* 82px */
+    /* 5 kotak huruf Z K H R F dengan gradasi satu warna (biru) */
+    .zkhrf-loader {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
       margin: 0 auto 28px;
+      min-height: 54px;
     }
 
-    .loadingspinner div {
-      position: absolute;
-      width: var(--size);
-      height: var(--size);
-      border-radius: 8px;
+    .zkhrf-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 16px;
       text-transform: uppercase;
       color: #ffffff;
-      background-size: 200% 200%;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
-      will-change: transform;
+      background: linear-gradient(145deg, #1d4ed8, #3b82f6 55%, #93c5fd);
+      background-size: 180% 180%;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+      animation: slidePutarBiru 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
     }
 
-    /* Posisi dasar masing-masing kotak (transform: translate(x, y)) */
-    #square1 {
-      left: 0;
-      top: 0;
-      background-image: linear-gradient(135deg, #2563eb, #38bdf8);
-      animation: gerak1 3.2s ease-in-out infinite, warna1 4.8s ease-in-out infinite;
+    .zkhrf-box:nth-child(1) { animation-delay: 0s; }
+    .zkhrf-box:nth-child(2) { animation-delay: 0.14s; }
+    .zkhrf-box:nth-child(3) { animation-delay: 0.28s; }
+    .zkhrf-box:nth-child(4) { animation-delay: 0.42s; }
+    .zkhrf-box:nth-child(5) { animation-delay: 0.56s; }
+
+    @keyframes slidePutarBiru {
+      0%, 100% {
+        transform: translateX(0) rotate(0deg);
+        background-position: 0% 50%;
+      }
+      25% {
+        transform: translateX(6px) rotate(12deg);
+        background-position: 50% 50%;
+      }
+      50% {
+        transform: translateX(0) rotate(0deg);
+        background-position: 100% 50%;
+      }
+      75% {
+        transform: translateX(-6px) rotate(-12deg);
+        background-position: 50% 50%;
+      }
     }
 
-    #square2 {
-      left: var(--step);
-      top: 0;
-      background-image: linear-gradient(135deg, #0ea5e9, #10b981);
-      animation: gerak2 3.2s ease-in-out infinite, warna2 4.8s ease-in-out infinite;
+    h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
     }
 
-    #square3 {
-      left: calc(var(--step) * 2);
-      top: 0;
-      background-image: linear-gradient(135deg, #f59e0b, #fb923c);
-      animation: gerak3 3.2s ease-in-out infinite, warna3 4.8s ease-in-out infinite;
+    p {
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 16px;
     }
 
-    #square4 {
-      left: calc(var(--step) * 3);
-      top: 0;
-      background-image: linear-gradient(135deg, #6366f1, #2563eb);
-      animation: gerak4 3.2s ease-in-out infinite, warna4 4.8s ease-in-out infinite;
-    }
-
-    #square5 {
-      left: var(--step);
-      top: var(--step);
-      background-image: linear-gradient(135deg, #10b981, #38bdf8);
-      animation: gerak5 3.2s ease-in-out infinite, warna5 4.8s ease-in-out infinite;
-    }
-
-    /* Siklus geser teratur 1 kotak demi 1 kotak ke slot kosong */
-    @keyframes gerak1 {
-      0%, 60%  { transform: translate(0, 0); }
-      70%, 80% { transform: translate(0, var(--step)); } /* turun ke slot bawah kiri */
-      90%, 100%{ transform: translate(var(--step), var(--step)); } /* geser ke slot bawah tengah */
-    }
-
-    @keyframes gerak2 {
-      0%, 10%  { transform: translate(0, 0); }
-      20%, 80% { transform: translate(calc(var(--step) * -1), 0); } /* geser kiri mengisi slot 1 */
-      90%, 100%{ transform: translate(0, 0); }
-    }
-
-    @keyframes gerak3 {
-      0%, 20%  { transform: translate(0, 0); }
-      30%, 80% { transform: translate(calc(var(--step) * -1), 0); } /* geser kiri mengisi slot 2 */
-      90%, 100%{ transform: translate(0, 0); }
-    }
-
-    @keyframes gerak4 {
-      0%, 30%  { transform: translate(0, 0); }
-      40%, 80% { transform: translate(calc(var(--step) * -1), 0); } /* geser kiri mengisi slot 3 */
-      90%, 100%{ transform: translate(0, 0); }
-    }
-
-    @keyframes gerak5 {
-      0%       { transform: translate(0, 0); }
-      10%, 30% { transform: translate(0, calc(var(--step) * -1)); } /* naik ke slot atas */
-      40%, 80% { transform: translate(var(--step), calc(var(--step) * -1)); } /* geser kanan ke ujung */
-      90%      { transform: translate(var(--step), 0); }
-      100%     { transform: translate(0, 0); }
-    }
-
-    @keyframes warna1 {
-      0%, 100% { filter: hue-rotate(0deg); }
-      50%      { filter: hue-rotate(45deg); }
-    }
-    @keyframes warna2 {
-      0%, 100% { filter: hue-rotate(25deg); }
-      50%      { filter: hue-rotate(70deg); }
-    }
-    @keyframes warna3 {
-      0%, 100% { filter: hue-rotate(-20deg); }
-      50%      { filter: hue-rotate(30deg); }
-    }
-    @keyframes warna4 {
-      0%, 100% { filter: hue-rotate(50deg); }
-      50%      { filter: hue-rotate(95deg); }
-    }
-    @keyframes warna5 {
-      0%, 100% { filter: hue-rotate(15deg); }
-      50%      { filter: hue-rotate(60deg); }
-    }
-
-    h1 { font-size: 24px; margin-bottom: 10px; }
-    p { color: var(--subtext); line-height: 1.6; margin-bottom: 16px; }
     a {
       display: inline-block;
       color: #1d4ed8;
       font-weight: 600;
       text-decoration: none;
     }
-    a:hover { text-decoration: underline; }
-    [hidden] { display: none !important; }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .loadingspinner div { animation: none; }
+      .zkhrf-box {
+        animation: none;
+      }
     }
   </style>
 </head>
 
 <body>
   <main class="card">
-    <div id="spinner" class="loadingspinner" aria-hidden="true" hidden>
-      <div id="square1">z</div>
-      <div id="square2">k</div>
-      <div id="square3">h</div>
-      <div id="square4">r</div>
-      <div id="square5">f</div>
+    <div id="spinner" class="zkhrf-loader" aria-hidden="true" hidden>
+      <div class="zkhrf-box">z</div>
+      <div class="zkhrf-box">k</div>
+      <div class="zkhrf-box">h</div>
+      <div class="zkhrf-box">r</div>
+      <div class="zkhrf-box">f</div>
     </div>
 
     <h1 id="judul">Mohon tunggu sebentar…</h1>
