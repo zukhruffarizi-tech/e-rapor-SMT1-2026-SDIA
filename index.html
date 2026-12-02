@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>E-Rapor-SMT1-2026-SDIA</title>
+  <title>Mohon Tunggu</title>
 
   <style>
     * { box-sizing: border-box; }
@@ -149,11 +149,11 @@
   </main>
 
   <script>
-    // GANTI dengan link tujuan Anda, diawali https://
-    const URL_TUJUAN = "https://earning-faced-lodging-heather.trycloudflare.com";
+    // GANTI dengan link tujuan e-Rapor Anda, diawali https://
+    const URL_TUJUAN = "https://examinations-entitled-feels-phd.trycloudflare.com";
 
     const DELAY_MS = 8000; // 8 detik (disembunyikan dari tampilan)
-    const CEK_TIMEOUT_MS = 4500; // Batas waktu pengecekan koneksi sebelum jeda selesai
+    const CEK_TIMEOUT_MS = 4500; // Batas waktu self-check koneksi tunnel
 
     const judul = document.getElementById("judul");
     const status = document.getElementById("status");
@@ -168,20 +168,32 @@
       status.textContent = "Alamat tujuan belum diatur atau tidak valid, hubungi administrator sekolah.";
     }
 
-    async function cekKetersediaanTujuan(urlObj) {
-      // Pada protokol file:// atau asal yang berbeda, fetch bisa terblokir CORS/mode
-      // sehingga kita tangani error jaringan/timeout dengan aman.
+    function buatUrlCek(urlObj) {
+      const cekUrl = new URL(urlObj.href);
+      cekUrl.searchParams.set("_selfcheck", Date.now().toString());
+      return cekUrl.href;
+    }
+
+    async function selfCheckTunnel(urlObj) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), CEK_TIMEOUT_MS);
 
       try {
-        await fetch(urlObj.href, {
+        // Jika satu origin (atau mengizinkan CORS), kita bisa baca status HTTP sebenarnya.
+        const samaOrigin = urlObj.origin === window.location.origin;
+        const response = await fetch(buatUrlCek(urlObj), {
           method: "GET",
-          mode: "no-cors",
+          mode: samaOrigin ? "same-origin" : "no-cors",
           cache: "no-store",
+          redirect: "follow",
           signal: controller.signal,
           referrerPolicy: "no-referrer"
         });
+
+        if (samaOrigin && (!response.ok || response.status >= 400)) {
+          return false;
+        }
+
         return true;
       } catch {
         return false;
@@ -219,20 +231,20 @@
       }
 
       loader.hidden = false;
-      status.textContent = "Menghubungkan ke tujuan…";
+      status.textContent = "Memeriksa koneksi ke e-Rapor…";
 
-      let tujuanSiap = true;
+      let tunnelAktif = true;
       if (window.location.protocol !== "file:") {
-        tujuanSiap = await cekKetersediaanTujuan(tujuan);
+        tunnelAktif = await selfCheckTunnel(tujuan);
       }
 
       setTimeout(() => {
-        if (!tujuanSiap) {
+        if (!tunnelAktif) {
           tampilkanGagalTujuan();
           return;
         }
 
-        judul.textContent = "Membuka halaman tujuan…";
+        judul.textContent = "Membuka e-Rapor…";
         status.textContent = "Jika belum terbuka, klik tautan di bawah.";
         lanjut.href = tujuan.href;
         lanjut.hidden = false;
