@@ -31,7 +31,7 @@
       box-shadow: 0 12px 40px rgba(23, 32, 51, 0.08);
     }
 
-    /* Animated Sliding Block Loader (Rotasi 90 derajat / Belah Ketupat) */
+    /* Animated Sliding Block Loader (Rotasi 90 derajat) */
     .block-loader {
       position: relative;
       width: 108px;
@@ -55,7 +55,6 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
     }
 
-    /* Kembalikan orientasi teks/huruf agar tetap tegak saat wadah dirotasi 90 deg */
     .block span {
       display: inline-block;
       transform: rotate(-90deg);
@@ -151,59 +150,100 @@
 
   <script>
     // GANTI dengan link tujuan Anda, diawali https://
-    const URL_TUJUAN = "https://wellington-cant-pdt-weights.trycloudflare.com";
+    const URL_TUJUAN = "https://earning-faced-lodging-heather.trycloudflare.com";
 
     const DELAY_MS = 8000; // 8 detik (disembunyikan dari tampilan)
+    const CEK_TIMEOUT_MS = 4500; // Batas waktu pengecekan koneksi sebelum jeda selesai
 
     const judul = document.getElementById("judul");
     const status = document.getElementById("status");
     const loader = document.getElementById("loader");
     const lanjut = document.getElementById("lanjut");
 
-    try {
-      const tujuan = new URL(URL_TUJUAN);
+    function tampilkanGagalTujuan() {
+      loader.hidden = true;
+      lanjut.hidden = true;
+      lanjut.removeAttribute("href");
+      judul.textContent = "Tautan belum tersedia";
+      status.textContent = "Alamat tujuan belum diatur atau tidak valid, hubungi administrator sekolah.";
+    }
 
-      if (
-        !["https:", "http:"].includes(tujuan.protocol) ||
-        tujuan.username ||
-        tujuan.password
-      ) {
-        throw new Error("Alamat tujuan tidak valid.");
+    async function cekKetersediaanTujuan(urlObj) {
+      // Pada protokol file:// atau asal yang berbeda, fetch bisa terblokir CORS/mode
+      // sehingga kita tangani error jaringan/timeout dengan aman.
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), CEK_TIMEOUT_MS);
+
+      try {
+        await fetch(urlObj.href, {
+          method: "GET",
+          mode: "no-cors",
+          cache: "no-store",
+          signal: controller.signal,
+          referrerPolicy: "no-referrer"
+        });
+        return true;
+      } catch {
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    (async () => {
+      let tujuan;
+
+      try {
+        tujuan = new URL(URL_TUJUAN);
+
+        if (
+          !["https:", "http:"].includes(tujuan.protocol) ||
+          tujuan.username ||
+          tujuan.password
+        ) {
+          throw new Error("Alamat tujuan tidak valid.");
+        }
+
+        const asal = new URL(window.location.href);
+        const halaman = url => url.pathname.replace(/\/index\.html$/, "/");
+
+        if (
+          tujuan.origin === asal.origin &&
+          halaman(tujuan) === halaman(asal)
+        ) {
+          throw new Error("Tujuan mengarah ke halaman ini.");
+        }
+      } catch {
+        tampilkanGagalTujuan();
+        return;
       }
 
-      // Hindari redirect berulang ke halaman yang sama.
-      const asal = new URL(window.location.href);
-      const halaman = url => url.pathname.replace(/\/index\.html$/, "/");
-
-      if (
-        tujuan.origin === asal.origin &&
-        halaman(tujuan) === halaman(asal)
-      ) {
-        throw new Error("Tujuan mengarah ke halaman ini.");
-      }
-
-      lanjut.href = tujuan.href;
       loader.hidden = false;
       status.textContent = "Menghubungkan ke tujuan…";
 
+      let tujuanSiap = true;
+      if (window.location.protocol !== "file:") {
+        tujuanSiap = await cekKetersediaanTujuan(tujuan);
+      }
+
       setTimeout(() => {
+        if (!tujuanSiap) {
+          tampilkanGagalTujuan();
+          return;
+        }
+
         judul.textContent = "Membuka halaman tujuan…";
         status.textContent = "Jika belum terbuka, klik tautan di bawah.";
+        lanjut.href = tujuan.href;
         lanjut.hidden = false;
 
         try {
           window.location.replace(tujuan.href);
         } catch {
-          loader.hidden = true;
-          status.textContent = "Klik tautan di bawah untuk melanjutkan.";
+          tampilkanGagalTujuan();
         }
       }, DELAY_MS);
-
-    } catch {
-      loader.hidden = true;
-      judul.textContent = "Tautan belum tersedia";
-      status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
-    }
+    })();
   </script>
 </body>
 </html>
