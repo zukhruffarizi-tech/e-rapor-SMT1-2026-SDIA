@@ -24,19 +24,20 @@
     .card {
       width: 100%;
       max-width: 420px;
-      padding: 40px 24px;
+      padding: 44px 24px;
       text-align: center;
       background: white;
       border-radius: 20px;
       box-shadow: 0 12px 40px rgba(23, 32, 51, 0.08);
     }
 
-    /* Animated Sliding Block Loader */
+    /* Animated Sliding Block Loader (Rotasi 90 derajat / Belah Ketupat) */
     .block-loader {
       position: relative;
-      width: 108px; /* 2 kotak (48px) + gap (12px) */
+      width: 108px;
       height: 108px;
-      margin: 0 auto 28px;
+      margin: 18px auto 34px;
+      transform: rotate(90deg);
     }
 
     .block {
@@ -54,12 +55,12 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
     }
 
-    /* Posisi grid:
-       Kiri-Atas: 0, 0
-       Kanan-Atas: 60px, 0
-       Kanan-Bawah: 60px, 60px
-       Kiri-Bawah: 0, 60px
-    */
+    /* Kembalikan orientasi teks/huruf agar tetap tegak saat wadah dirotasi 90 deg */
+    .block span {
+      display: inline-block;
+      transform: rotate(-90deg);
+    }
+
     .block:nth-child(1) { animation: geser1 4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
     .block:nth-child(2) { animation: geser2 4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
     .block:nth-child(3) { animation: geser3 4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
@@ -74,7 +75,6 @@
       animation: pusatDenyut 2s ease-in-out infinite;
     }
 
-    /* Rotasi 4 blok luar mengelilingi pusat */
     @keyframes geser1 {
       0%, 20%   { transform: translate(0, 0); }
       25%, 45%  { transform: translate(60px, 0); background: #2563eb; color: #fff; }
@@ -114,9 +114,9 @@
 
     h1 { font-size: 24px; margin: 0 0 12px; }
     p { color: #475569; line-height: 1.6; margin: 0 0 16px; }
-    a { 
+    a {
       display: inline-block;
-      color: #1d4ed8; 
+      color: #1d4ed8;
       font-weight: 600;
       text-decoration: none;
     }
@@ -132,11 +132,11 @@
 <body>
   <main class="card">
     <div id="loader" class="block-loader" aria-hidden="true" hidden>
-      <div class="block">z</div>
-      <div class="block">k</div>
-      <div class="block">h</div>
-      <div class="block">r</div>
-      <div class="block">f</div>
+      <div class="block"><span>z</span></div>
+      <div class="block"><span>k</span></div>
+      <div class="block"><span>h</span></div>
+      <div class="block"><span>r</span></div>
+      <div class="block"><span>f</span></div>
     </div>
 
     <h1 id="judul">Mohon tunggu sebentar…</h1>
@@ -153,7 +153,7 @@
     // GANTI dengan link tujuan Anda, diawali https://
     const URL_TUJUAN = "https://wellington-cant-pdt-weights.trycloudflare.com";
 
-    const DELAY_MS = 5000; // 5 detik
+    const DELAY_MS = 8000; // 8 detik (disembunyikan dari tampilan)
 
     const judul = document.getElementById("judul");
     const status = document.getElementById("status");
@@ -184,25 +184,9 @@
 
       lanjut.href = tujuan.href;
       loader.hidden = false;
-      status.textContent = "Anda akan dialihkan dalam 5 detik…";
-
-      const batasWaktu = performance.now() + DELAY_MS;
-
-      const penghitung = setInterval(() => {
-        const sisa = Math.max(
-          0,
-          Math.ceil((batasWaktu - performance.now()) / 1000)
-        );
-
-        const pesan = `Anda akan dialihkan dalam ${sisa} detik…`;
-
-        if (sisa > 0 && status.textContent !== pesan) {
-          status.textContent = pesan;
-        }
-      }, 100);
+      status.textContent = "Menghubungkan ke tujuan…";
 
       setTimeout(() => {
-        clearInterval(penghitung);
         judul.textContent = "Membuka halaman tujuan…";
         status.textContent = "Jika belum terbuka, klik tautan di bawah.";
         lanjut.hidden = false;
