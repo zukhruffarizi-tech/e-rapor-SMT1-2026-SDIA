@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>E-Rapor-SMT1-2026-SDIA</title>
+  <title>E-Rapor-SMT1-26-SDIA</title>
 
   <style>
     * {
@@ -141,9 +141,9 @@
 
   <script>
     // GANTI dengan link tujuan Anda, diawali https://
-    const URL_TUJUAN = "Tempel_link_anda_disini";
+    const URL_TUJUAN = "TEMPEL_LINK_TUJUAN_DI_SINI";
 
-    const DELAY_MS = 10000; // 8 detik (tanpa hitung mundur)
+    const DELAY_MS = 8000; // 8 detik (tanpa hitung mundur)
 
     const judul = document.getElementById("judul");
     const status = document.getElementById("status");
@@ -184,13 +184,12 @@
         try {
           window.location.replace(tujuan.href);
         } catch {
-          spinner.hidden = true;
           status.textContent = "Klik tautan di bawah untuk melanjutkan.";
         }
       }, DELAY_MS);
 
     } catch {
-      spinner.hidden = true;
+      spinner.hidden = false;
       judul.textContent = "Tautan belum tersedia";
       status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
     }
