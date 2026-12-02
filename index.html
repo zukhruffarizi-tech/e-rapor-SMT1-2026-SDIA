@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>E-Rapor-SMT1-2-2026-SDIA</title>
+  <title>Mohon Tunggu</title>
 
   <style>
     * { box-sizing: border-box; }
@@ -31,39 +31,102 @@
       box-shadow: 0 12px 40px rgba(23, 32, 51, 0.08);
     }
 
-    /* Loader Orbital Berputar di Tempat */
-    .orbital-loader {
+    /* Formasi T-block (4 kotak atas + 1 kotak bawah) dengan slide & ganti warna */
+    .t-loader {
       position: relative;
-      width: 76px;
-      height: 76px;
+      width: 180px; /* 4 * 40px + 3 * 6px = 178px */
+      height: 92px; /* 2 * 40px + 12px gap */
       margin: 0 auto 24px;
     }
 
-    .ring-outer {
+    .t-box {
       position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, #2563eb 0deg 120deg, #38bdf8 180deg, transparent 250deg 360deg);
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
-      animation: putarCepat 1.1s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      text-transform: uppercase;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
     }
 
-    .ring-inner {
-      position: absolute;
-      inset: 12px;
-      border-radius: 50%;
-      border: 3px dashed #93c5fd;
-      animation: putarBalik 2.2s linear infinite;
+    /* Baris atas: index 0..3 (z, k, h, r), Baris bawah tengah: index 4 (f) */
+    .t-box:nth-child(1) {
+      top: 0;
+      left: 0;
+      animation: slideTop1 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite, gantiWarna 4.8s ease-in-out infinite 0s;
     }
 
-    .core-dot {
-      position: absolute;
-      inset: 26px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      box-shadow: 0 0 16px rgba(37, 99, 235, 0.45);
-      animation: denyutInti 1.4s ease-in-out infinite;
+    .t-box:nth-child(2) {
+      top: 0;
+      left: 46px;
+      animation: slideTop2 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite, gantiWarna 4.8s ease-in-out infinite -0.9s;
+    }
+
+    .t-box:nth-child(3) {
+      top: 0;
+      left: 92px;
+      animation: slideTop3 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite, gantiWarna 4.8s ease-in-out infinite -1.8s;
+    }
+
+    .t-box:nth-child(4) {
+      top: 0;
+      left: 138px;
+      animation: slideTop4 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite, gantiWarna 4.8s ease-in-out infinite -2.7s;
+    }
+
+    .t-box:nth-child(5) {
+      top: 52px;
+      left: 69px; /* di antara kotak ke-2 dan ke-3 */
+      animation: slideBottom5 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite, gantiWarna 4.8s ease-in-out infinite -3.6s;
+    }
+
+    /* Gerakan saling slide pada baris atas (jarak antar kolom = 46px) */
+    @keyframes slideTop1 {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(12px); }
+      50%      { transform: translateX(46px); }
+      75%      { transform: translateX(18px); }
+    }
+
+    @keyframes slideTop2 {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(-12px); }
+      50%      { transform: translateX(-46px); }
+      75%      { transform: translateX(14px); }
+    }
+
+    @keyframes slideTop3 {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(14px); }
+      50%      { transform: translateX(46px); }
+      75%      { transform: translateX(-16px); }
+    }
+
+    @keyframes slideTop4 {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(-14px); }
+      50%      { transform: translateX(-46px); }
+      75%      { transform: translateX(-12px); }
+    }
+
+    /* Kotak bawah (f) ikut menggeser kiri-kanan di bawah celah tengah */
+    @keyframes slideBottom5 {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(23px); }
+      50%      { transform: translateX(-23px); }
+      75%      { transform: translateX(0); }
+    }
+
+    /* Pergantian warna bergantian antar kotak */
+    @keyframes gantiWarna {
+      0%, 100% { background: #f59e0b; } /* amber/oranye */
+      25%      { background: #2563eb; } /* biru */
+      50%      { background: #0ea5e9; } /* sky/cyan */
+      75%      { background: #10b981; } /* emerald */
     }
 
     h1 { font-size: 24px; margin: 0 0 10px; }
@@ -77,35 +140,20 @@
     a:hover { text-decoration: underline; }
     [hidden] { display: none !important; }
 
-    @keyframes putarCepat {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes putarBalik {
-      to { transform: rotate(-360deg); }
-    }
-
-    @keyframes denyutInti {
-      0%, 100% { transform: scale(0.85); opacity: 0.85; }
-      50% { transform: scale(1.12); opacity: 1; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .ring-outer,
-      .ring-inner,
-      .core-dot {
-        animation: none;
-      }
+      .t-box { animation: none; }
     }
   </style>
 </head>
 
 <body>
   <main class="card">
-    <div id="spinner" class="orbital-loader" aria-hidden="true" hidden>
-      <div class="ring-outer"></div>
-      <div class="ring-inner"></div>
-      <div class="core-dot"></div>
+    <div id="spinner" class="t-loader" aria-hidden="true" hidden>
+      <div class="t-box">z</div>
+      <div class="t-box">k</div>
+      <div class="t-box">h</div>
+      <div class="t-box">r</div>
+      <div class="t-box">f</div>
     </div>
     <h1 id="judul">Mohon tunggu sebentar…</h1>
     <p id="status" role="status" aria-live="polite" aria-atomic="true">
