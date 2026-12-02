@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>E-Rapor-SMT1-2026-SDIA</title>
+  <title>Mohon Tunggu</title>
 
   <style>
     :root {
@@ -13,10 +13,9 @@
       --card: #ffffff;
       --text: #172033;
       --subtext: #475569;
-      --accent: #2563eb;
-      --box-size: 36px;
-      --box-gap: 6px;
-      --step: 42px; /* box-size + box-gap */
+      --size: 38px;
+      --gap: 6px;
+      --step: 44px; /* --size + --gap */
     }
 
     * {
@@ -45,108 +44,118 @@
       box-shadow: 0 12px 40px rgba(23, 32, 51, 0.08);
     }
 
-    /* Struktur .loadingspinner dengan 5 kotak (#square1 - #square5) */
+    /* Grid rapi: 4 kolom atas + 1 kotak di bawah kolom ke-2 */
     .loadingspinner {
       position: relative;
-      width: calc(var(--step) * 4 - var(--box-gap)); /* 162px */
-      height: calc(var(--step) * 2 - var(--box-gap)); /* 78px */
+      width: calc(var(--step) * 4 - var(--gap)); /* 170px */
+      height: calc(var(--step) * 2 - var(--gap)); /* 82px */
       margin: 0 auto 28px;
     }
 
     .loadingspinner div {
       position: absolute;
-      width: var(--box-size);
-      height: var(--box-size);
-      border-radius: 7px;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 8px;
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 15px;
       text-transform: uppercase;
       color: #ffffff;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.18);
-      animation: gradasiWarna 4.8s ease-in-out infinite;
+      background-size: 200% 200%;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+      will-change: transform;
     }
 
-    /* Koordinat awal: 4 kotak sejajar di atas, 1 kotak (f) di bawah kolom ke-2 */
+    /* Posisi dasar masing-masing kotak (transform: translate(x, y)) */
     #square1 {
       left: 0;
       top: 0;
-      animation:
-        square1 2.4s ease-in-out infinite,
-        gradasiWarna 4.8s ease-in-out infinite 0s;
+      background-image: linear-gradient(135deg, #2563eb, #38bdf8);
+      animation: gerak1 3.2s ease-in-out infinite, warna1 4.8s ease-in-out infinite;
     }
 
     #square2 {
       left: var(--step);
       top: 0;
-      animation:
-        square2 2.4s ease-in-out infinite,
-        gradasiWarna 4.8s ease-in-out infinite -0.9s;
+      background-image: linear-gradient(135deg, #0ea5e9, #10b981);
+      animation: gerak2 3.2s ease-in-out infinite, warna2 4.8s ease-in-out infinite;
     }
 
     #square3 {
       left: calc(var(--step) * 2);
       top: 0;
-      animation:
-        square3 2.4s ease-in-out infinite,
-        gradasiWarna 4.8s ease-in-out infinite -1.8s;
+      background-image: linear-gradient(135deg, #f59e0b, #fb923c);
+      animation: gerak3 3.2s ease-in-out infinite, warna3 4.8s ease-in-out infinite;
     }
 
     #square4 {
       left: calc(var(--step) * 3);
       top: 0;
-      animation:
-        square4 2.4s ease-in-out infinite,
-        gradasiWarna 4.8s ease-in-out infinite -2.7s;
+      background-image: linear-gradient(135deg, #6366f1, #2563eb);
+      animation: gerak4 3.2s ease-in-out infinite, warna4 4.8s ease-in-out infinite;
     }
 
     #square5 {
       left: var(--step);
       top: var(--step);
-      animation:
-        square5 2.4s ease-in-out infinite,
-        gradasiWarna 4.8s ease-in-out infinite -3.6s;
+      background-image: linear-gradient(135deg, #10b981, #38bdf8);
+      animation: gerak5 3.2s ease-in-out infinite, warna5 4.8s ease-in-out infinite;
     }
 
-    /* Animasi kotak bawah menyelinap ke atas dan menggeser kotak lainnya secara berantai */
-    @keyframes square1 {
-      0%, 75%, 100% { left: 0; top: 0; }
-      83.33%        { left: 0; top: var(--step); }
-      91.66%        { left: var(--step); top: var(--step); }
+    /* Siklus geser teratur 1 kotak demi 1 kotak ke slot kosong */
+    @keyframes gerak1 {
+      0%, 60%  { transform: translate(0, 0); }
+      70%, 80% { transform: translate(0, var(--step)); } /* turun ke slot bawah kiri */
+      90%, 100%{ transform: translate(var(--step), var(--step)); } /* geser ke slot bawah tengah */
     }
 
-    @keyframes square2 {
-      0%, 16.66%    { left: var(--step); top: 0; }
-      25%, 58.33%   { left: 0; top: 0; }
-      66.66%, 100%  { left: var(--step); top: 0; }
+    @keyframes gerak2 {
+      0%, 10%  { transform: translate(0, 0); }
+      20%, 80% { transform: translate(calc(var(--step) * -1), 0); } /* geser kiri mengisi slot 1 */
+      90%, 100%{ transform: translate(0, 0); }
     }
 
-    @keyframes square3 {
-      0%, 33.33%    { left: calc(var(--step) * 2); top: 0; }
-      41.66%, 75%   { left: var(--step); top: 0; }
-      83.33%, 100%  { left: calc(var(--step) * 2); top: 0; }
+    @keyframes gerak3 {
+      0%, 20%  { transform: translate(0, 0); }
+      30%, 80% { transform: translate(calc(var(--step) * -1), 0); } /* geser kiri mengisi slot 2 */
+      90%, 100%{ transform: translate(0, 0); }
     }
 
-    @keyframes square4 {
-      0%, 50%       { left: calc(var(--step) * 3); top: 0; }
-      58.33%, 91.66%{ left: calc(var(--step) * 2); top: 0; }
-      100%          { left: calc(var(--step) * 3); top: 0; }
+    @keyframes gerak4 {
+      0%, 30%  { transform: translate(0, 0); }
+      40%, 80% { transform: translate(calc(var(--step) * -1), 0); } /* geser kiri mengisi slot 3 */
+      90%, 100%{ transform: translate(0, 0); }
     }
 
-    @keyframes square5 {
-      0%            { left: var(--step); top: var(--step); }
-      8.33%         { left: calc(var(--step) * 2); top: var(--step); }
-      16.66%        { left: calc(var(--step) * 3); top: var(--step); }
-      25%, 66.66%   { left: calc(var(--step) * 3); top: 0; }
-      75%, 100%     { left: var(--step); top: 0; }
+    @keyframes gerak5 {
+      0%       { transform: translate(0, 0); }
+      10%, 30% { transform: translate(0, calc(var(--step) * -1)); } /* naik ke slot atas */
+      40%, 80% { transform: translate(var(--step), calc(var(--step) * -1)); } /* geser kanan ke ujung */
+      90%      { transform: translate(var(--step), 0); }
+      100%     { transform: translate(0, 0); }
     }
 
-    /* Perubahan gradasi warna yang halus */
-    @keyframes gradasiWarna {
-      0%, 100% { background: linear-gradient(135deg, #f59e0b, #fb923c); }
-      33%      { background: linear-gradient(135deg, #2563eb, #38bdf8); }
-      66%      { background: linear-gradient(135deg, #0ea5e9, #10b981); }
+    @keyframes warna1 {
+      0%, 100% { filter: hue-rotate(0deg); }
+      50%      { filter: hue-rotate(45deg); }
+    }
+    @keyframes warna2 {
+      0%, 100% { filter: hue-rotate(25deg); }
+      50%      { filter: hue-rotate(70deg); }
+    }
+    @keyframes warna3 {
+      0%, 100% { filter: hue-rotate(-20deg); }
+      50%      { filter: hue-rotate(30deg); }
+    }
+    @keyframes warna4 {
+      0%, 100% { filter: hue-rotate(50deg); }
+      50%      { filter: hue-rotate(95deg); }
+    }
+    @keyframes warna5 {
+      0%, 100% { filter: hue-rotate(15deg); }
+      50%      { filter: hue-rotate(60deg); }
     }
 
     h1 { font-size: 24px; margin-bottom: 10px; }
