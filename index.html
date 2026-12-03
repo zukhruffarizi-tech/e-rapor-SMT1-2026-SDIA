@@ -21,7 +21,7 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 24px;
+      padding: 24px 16px;
       background: #f4f7fb;
       color: #172033;
       font-family: system-ui, -apple-system, sans-serif;
@@ -29,8 +29,8 @@
 
     .card {
       width: 100%;
-      max-width: 420px;
-      padding: 40px 24px;
+      max-width: 540px;
+      padding: 36px 24px;
       text-align: center;
       background: #ffffff;
       border-radius: 20px;
@@ -43,7 +43,7 @@
       justify-content: center;
       align-items: center;
       gap: 8px;
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
       min-height: 54px;
     }
 
@@ -125,15 +125,40 @@
       100% { transform: translateX(250%); }
     }
 
-    a {
+    /* Area Embed Excel */
+    .embed-box {
+      margin: 18px 0 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+
+    .embed-box iframe {
+      width: 100%;
+      height: 346px;
+      border: 0;
+      display: block;
+    }
+
+    .btn-lanjut {
       display: inline-block;
-      color: #1d4ed8;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: #1d4ed8;
+      color: #ffffff;
       font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-lanjut:hover {
+      background: #1e40af;
       text-decoration: none;
     }
 
-    a:hover {
-      text-decoration: underline;
+    .btn-lanjut:active {
+      transform: scale(0.99);
     }
 
     [hidden] {
@@ -159,23 +184,36 @@
       <div class="zkhrf-box">f</div>
     </div>
 
-    <h1 id="judul">Mohon tunggu</h1>
+    <h1 id="judul">Catat Akun Anda</h1>
     <p id="status" role="status" aria-live="polite" aria-atomic="true">
-      Menyiapkan halaman tujuan
+      Silakan catat username dan password Anda pada tabel di bawah sebelum melanjutkan ke halaman tujuan.
     </p>
-    <div id="classicBar" class="classic-bar" aria-hidden="true" hidden></div>
-    <a id="lanjut" hidden rel="noreferrer">Buka halaman tujuan</a>
+    <div id="classicBar" class="classic-bar" aria-hidden="true"></div>
+
+    <!-- Embed Excel -->
+    <div class="embed-box">
+      <iframe
+        id="excelEmbed"
+        title="Data Akun E-Rapor-SMT1-2026-SDIA"
+        src="https://1drv.ms/x/c/37CCA32F05CE2BF9/IQRlbKywqCyNTbmZ9zLxPjYBAZfmo64ru_w3_cf0Wo0p1Ow?wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True&wdInConfigurator=True"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <!-- Tombol redirect manual (tidak otomatis berpindah) -->
+    <a id="lanjut" class="btn-lanjut" rel="noreferrer">Lanjut ke halaman tujuan</a>
+
     <noscript>
-      <p>Aktifkan JavaScript untuk membuka tautan tujuan.</p>
+      <p>Aktifkan JavaScript untuk menyiapkan tautan tujuan.</p>
     </noscript>
   </main>
 
   <script>
-    // GANTI dengan link tujuan Anda, diawali https://
-    const URL_TUJUAN = "TEMPEL_DISINI_LINKNYA";
+    // GANTI dengan link tujuan redirect manual Anda, diawali https://
+    const URL_TUJUAN = "TEMPEL_DISINI_LINK_TUJUAN";
 
-    const DELAY_MS = 10000; // 10 detik (tanpa hitung mundur)
-    const TAMBAH_CACHE_BUSTER = true;
+    const TAMBAH_CACHE_BUSTER = false; // Biarkan false agar link tujuan tidak berubah-ubah saat diklik manual
     const CEK_UPDATE_HALAMAN = true;
 
     const judul = document.getElementById("judul");
@@ -245,7 +283,7 @@
           return true;
         }
       } catch {
-        // Jika gagal cek (misalnya offline/blokir), lanjutkan dengan URL yang ada
+        // Jika gagal cek, lanjutkan dengan URL yang ada
       }
 
       return false;
@@ -259,27 +297,15 @@
         const tujuan = siapkanUrlTujuan(URL_TUJUAN);
 
         lanjut.href = tujuan.href;
+        lanjut.hidden = false;
         spinner.hidden = false;
-        classicBar.hidden = false;
-        judul.textContent = "Mohon menunggu";
-        status.textContent = "Sedang menyiapkan alamat tujuan";
-
-        setTimeout(() => {
-          judul.textContent = "Membuka halaman tujuan";
-          status.textContent = "Jika belum terbuka, klik tautan di bawah.";
-          classicBar.hidden = true;
-          lanjut.hidden = false;
-
-          try {
-            window.location.replace(tujuan.href);
-          } catch {
-            status.textContent = "Klik tautan di bawah untuk melanjutkan.";
-          }
-        }, DELAY_MS);
-
+        classicBar.hidden = true;
+        judul.textContent = "Catat Akun Anda";
+        status.textContent = "Catat username dan password Anda terlebih dahulu, lalu klik tombol di bawah untuk lanjut.";
       } catch {
         spinner.hidden = false;
         classicBar.hidden = true;
+        lanjut.hidden = true;
         judul.textContent = "Tautan belum tersedia";
         status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
       }
