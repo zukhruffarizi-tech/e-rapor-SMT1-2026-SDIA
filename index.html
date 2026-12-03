@@ -21,7 +21,7 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 24px 16px;
+      padding: 20px 14px;
       background: #f4f7fb;
       color: #172033;
       font-family: system-ui, -apple-system, sans-serif;
@@ -29,8 +29,8 @@
 
     .card {
       width: 100%;
-      max-width: 540px;
-      padding: 36px 24px;
+      max-width: 680px;
+      padding: 32px 20px;
       text-align: center;
       background: #ffffff;
       border-radius: 20px;
@@ -43,18 +43,18 @@
       justify-content: center;
       align-items: center;
       gap: 8px;
-      margin: 0 auto 22px;
-      min-height: 54px;
+      margin: 0 auto 18px;
+      min-height: 50px;
     }
 
     .zkhrf-box {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       text-transform: uppercase;
       color: #ffffff;
       background: linear-gradient(145deg, #1d4ed8, #3b82f6 55%, #93c5fd);
@@ -89,13 +89,14 @@
     }
 
     h1 {
-      font-size: 24px;
-      margin-bottom: 10px;
+      font-size: 22px;
+      margin-bottom: 8px;
     }
 
-    p {
+    p.sub {
       color: #475569;
-      line-height: 1.6;
+      font-size: 14px;
+      line-height: 1.55;
       margin-bottom: 14px;
     }
 
@@ -125,25 +126,227 @@
       100% { transform: translateX(250%); }
     }
 
-    /* Area Embed Excel */
-    .embed-box {
-      margin: 18px 0 20px;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
+    /* Bingkai bergaya Microsoft Excel / Microsoft 365 */
+    .excel-panel {
+      margin: 14px 0 20px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
       overflow: hidden;
-      background: #f8fafc;
+      background: #ffffff;
+      text-align: left;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
     }
 
-    .embed-box iframe {
+    .excel-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #107c41;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .excel-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .excel-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .excel-subbadge {
+      font-size: 11px;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .search-wrap {
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .search-input {
       width: 100%;
-      height: 346px;
-      border: 0;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: #107c41;
+      box-shadow: 0 0 0 3px rgba(16, 124, 65, 0.12);
+    }
+
+    .table-scroll {
+      max-height: 310px;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .sheet-title-row th {
+      background: #dbeafe;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    thead tr.col-header th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 7px 10px;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+      vertical-align: middle;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    tbody tr:hover {
+      background: #f0fdf4;
+    }
+
+    .col-no {
+      text-align: center;
+      width: 48px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .cell-copy {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .val-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      word-break: break-all;
+    }
+
+    .btn-copy {
+      flex-shrink: 0;
+      padding: 4px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-copy.copied {
+      background: #107c41;
+      border-color: #107c41;
+      color: #ffffff;
+    }
+
+    /* Bar tab sheet & footer nuansa Microsoft 365 */
+    .sheet-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: #f8fafc;
+      border-top: 1px solid #cbd5e1;
+      font-size: 12px;
+    }
+
+    .sheet-tab {
+      padding: 4px 12px;
+      background: #ffffff;
+      color: #107c41;
+      font-weight: 700;
+      border-bottom: 2px solid #107c41;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .ms-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #242424;
+      color: #e5e7eb;
+      font-size: 11.5px;
+    }
+
+    .ms-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .ms-squares {
+      display: inline-grid;
+      grid-template-columns: repeat(2, 5px);
+      gap: 1.5px;
+    }
+
+    .ms-squares span {
+      width: 5px;
+      height: 5px;
       display: block;
+    }
+    .ms-squares span:nth-child(1) { background: #f25022; }
+    .ms-squares span:nth-child(2) { background: #7fba00; }
+    .ms-squares span:nth-child(3) { background: #00a4ef; }
+    .ms-squares span:nth-child(4) { background: #ffb900; }
+
+    .ms-meta {
+      color: #cbd5e1;
+      font-size: 11px;
     }
 
     .btn-lanjut {
       display: inline-block;
-      padding: 12px 20px;
+      padding: 12px 22px;
       border-radius: 12px;
       background: #1d4ed8;
       color: #ffffff;
@@ -154,7 +357,6 @@
 
     .btn-lanjut:hover {
       background: #1e40af;
-      text-decoration: none;
     }
 
     .btn-lanjut:active {
@@ -185,27 +387,66 @@
     </div>
 
     <h1 id="judul">Catat Akun Anda</h1>
-    <p id="status" role="status" aria-live="polite" aria-atomic="true">
-      Silakan catat username dan password Anda pada tabel di bawah sebelum melanjutkan ke halaman tujuan.
+    <p id="status" class="sub" role="status" aria-live="polite" aria-atomic="true">
+      Silakan cari dan catat username serta password Anda sebelum melanjutkan ke halaman tujuan.
     </p>
     <div id="classicBar" class="classic-bar" aria-hidden="true"></div>
 
-    <!-- Embed Excel -->
-    <div class="embed-box">
-      <iframe
-        id="excelEmbed"
-        title="Data Akun E-Rapor-SMT1-2026-SDIA"
-        src="https://1drv.ms/x/c/37CCA32F05CE2BF9/IQRlbKywqCyNTbmZ9zLxPjYBAZfmo64ru_w3_cf0Wo0p1Ow?wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True&wdInConfigurator=True"
-        loading="lazy"
-        allowfullscreen>
-      </iframe>
-    </div>
+    <!-- Tabel HTML dengan nuansa Microsoft Excel & Microsoft 365 -->
+    <section class="excel-panel" aria-label="Daftar Pengguna Guru Aktif">
+      <div class="excel-topbar">
+        <div class="excel-topbar-left">
+          <span class="excel-badge">X</span>
+          <span>Microsoft Excel 365</span>
+        </div>
+        <span class="excel-subbadge">Workbook View</span>
+      </div>
 
-    <!-- Tombol redirect manual (tidak otomatis berpindah) -->
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="cariAkun"
+          class="search-input"
+          placeholder="Ketik nama atau username untuk mencari..."
+          aria-label="Cari username">
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr class="sheet-title-row">
+              <th colspan="3">Daftar Pengguna Guru Aktif</th>
+            </tr>
+            <tr class="col-header">
+              <th style="width: 48px;">No</th>
+              <th>Username</th>
+              <th>Password</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyAkun"></tbody>
+        </table>
+      </div>
+
+      <div class="sheet-bar">
+        <span class="sheet-tab">Sheet1</span>
+      </div>
+
+      <div class="ms-footer">
+        <div class="ms-brand">
+          <span class="ms-squares" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span>Microsoft Excel • Microsoft 365</span>
+        </div>
+        <div class="ms-meta">Data Akun E-Rapor • Live View</div>
+      </div>
+    </section>
+
+    <!-- Tombol redirect manual -->
     <a id="lanjut" class="btn-lanjut" rel="noreferrer">Lanjut ke halaman tujuan</a>
 
     <noscript>
-      <p>Aktifkan JavaScript untuk menyiapkan tautan tujuan.</p>
+      <p class="sub">Aktifkan JavaScript untuk menyiapkan tautan tujuan.</p>
     </noscript>
   </main>
 
@@ -213,7 +454,23 @@
     // GANTI dengan link tujuan redirect manual Anda, diawali https://
     const URL_TUJUAN = "TEMPEL_DISINI_LINK_TUJUAN";
 
-    const TAMBAH_CACHE_BUSTER = false; // Biarkan false agar link tujuan tidak berubah-ubah saat diklik manual
+    // Isi/edit daftar akun di bawah ini sesuai data lengkap Anda
+    const DATA_AKUN = [
+      { no: 1, username: "agusmanhadi", password: "@dikdasmen123456*" },
+      { no: 2, username: "ahmadmuzawirin", password: "@dikdasmen123456*" },
+      { no: 3, username: "ahmadqirami", password: "@dikdasmen123456*" },
+      { no: 4, username: "ahmani", password: "@dikdasmen123456*" },
+      { no: 5, username: "ahsanulfirdaus", password: "@dikdasmen123456*" },
+      { no: 6, username: "akramamaswah", password: "@dikdasmen123456*" },
+      { no: 7, username: "asraruddin", password: "@dikdasmen123456*" },
+      { no: 8, username: "fitrirohyani", password: "@dikdasmen123456*" },
+      { no: 9, username: "hanin", password: "@dikdasmen123456*" },
+      { no: 10, username: "ianrozakki", password: "@dikdasmen123456*" },
+      { no: 11, username: "johanacahyapeberiyana", password: "@dikdasmen123456*" },
+      { no: 12, username: "kamaludin", password: "@dikdasmen123456*" }
+    ]; //[cite: 1]
+
+    const TAMBAH_CACHE_BUSTER = false;
     const CEK_UPDATE_HALAMAN = true;
 
     const judul = document.getElementById("judul");
@@ -221,6 +478,110 @@
     const spinner = document.getElementById("spinner");
     const classicBar = document.getElementById("classicBar");
     const lanjut = document.getElementById("lanjut");
+    const tbodyAkun = document.getElementById("tbodyAkun");
+    const cariAkun = document.getElementById("cariAkun");
+
+    function salinTeks(teks, tombol) {
+      const beriFeedback = () => {
+        const labelAsli = tombol.dataset.label || "Salin";
+        tombol.textContent = "Tersalin";
+        tombol.classList.add("copied");
+        setTimeout(() => {
+          tombol.textContent = labelAsli;
+          tombol.classList.remove("copied");
+        }, 1400);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(teks).then(beriFeedback).catch(() => {
+          salinFallback(teks, beriFeedback);
+        });
+      } else {
+        salinFallback(teks, beriFeedback);
+      }
+    }
+
+    function salinFallback(teks, callback) {
+      const area = document.createElement("textarea");
+      area.value = teks;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+      } catch {}
+      document.body.removeChild(area);
+      if (callback) callback();
+    }
+
+    function renderTabel(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const rows = DATA_AKUN.filter(item =>
+        String(item.username).toLowerCase().includes(q) ||
+        String(item.no).includes(q)
+      );
+
+      tbodyAkun.innerHTML = "";
+
+      if (rows.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 3;
+        td.style.textAlign = "center";
+        td.style.padding = "16px";
+        td.style.color = "#64748b";
+        td.textContent = "Data tidak ditemukan.";
+        tr.appendChild(td);
+        tbodyAkun.appendChild(tr);
+        return;
+      }
+
+      rows.forEach(item => {
+        const tr = document.createElement("tr");
+
+        const tdNo = document.createElement("td");
+        tdNo.className = "col-no";
+        tdNo.textContent = item.no;
+
+        const tdUser = document.createElement("td");
+        const boxUser = document.createElement("div");
+        boxUser.className = "cell-copy";
+        const spanUser = document.createElement("span");
+        spanUser.className = "val-text";
+        spanUser.textContent = item.username;
+        const btnUser = document.createElement("button");
+        btnUser.type = "button";
+        btnUser.className = "btn-copy";
+        btnUser.dataset.label = "Salin";
+        btnUser.textContent = "Salin";
+        btnUser.addEventListener("click", () => salinTeks(item.username, btnUser));
+        boxUser.append(spanUser, btnUser);
+        tdUser.appendChild(boxUser);
+
+        const tdPass = document.createElement("td");
+        const boxPass = document.createElement("div");
+        boxPass.className = "cell-copy";
+        const spanPass = document.createElement("span");
+        spanPass.className = "val-text";
+        spanPass.textContent = item.password;
+        const btnPass = document.createElement("button");
+        btnPass.type = "button";
+        btnPass.className = "btn-copy";
+        btnPass.dataset.label = "Salin";
+        btnPass.textContent = "Salin";
+        btnPass.addEventListener("click", () => salinTeks(item.password, btnPass));
+        boxPass.append(spanPass, btnPass);
+        tdPass.appendChild(boxPass);
+
+        tr.append(tdNo, tdUser, tdPass);
+        tbodyAkun.appendChild(tr);
+      });
+    }
+
+    cariAkun.addEventListener("input", e => renderTabel(e.target.value));
+    renderTabel();
 
     function siapkanUrlTujuan(rawUrl) {
       const parsed = new URL(rawUrl);
@@ -282,9 +643,7 @@
           window.location.replace(currentUrl.href);
           return true;
         }
-      } catch {
-        // Jika gagal cek, lanjutkan dengan URL yang ada
-      }
+      } catch {}
 
       return false;
     }
@@ -301,7 +660,7 @@
         spinner.hidden = false;
         classicBar.hidden = true;
         judul.textContent = "Catat Akun Anda";
-        status.textContent = "Catat username dan password Anda terlebih dahulu, lalu klik tombol di bawah untuk lanjut.";
+        status.textContent = "Salin atau catat username dan password Anda terlebih dahulu, lalu klik tombol di bawah untuk lanjut.";
       } catch {
         spinner.hidden = false;
         classicBar.hidden = true;
