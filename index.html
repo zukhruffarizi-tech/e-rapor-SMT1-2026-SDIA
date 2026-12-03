@@ -128,13 +128,14 @@
       color: #475569;
       font-size: 13.5px;
       line-height: 1.5;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
+    /* Garis loading dikecilkan, tetap tampil */
     .classic-bar {
-      width: 160px;
-      height: 5px;
-      margin: 0 auto 16px;
+      width: 110px;
+      height: 4px;
+      margin: 0 auto 14px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -157,7 +158,7 @@
     }
 
     .excel-panel {
-      margin: 12px 0 18px;
+      margin: 10px 0 18px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       overflow: hidden;
@@ -284,6 +285,7 @@
 
     .ms-brand {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
       font-weight: 600;
@@ -293,6 +295,7 @@
       display: inline-grid;
       grid-template-columns: repeat(2, 5px);
       gap: 1.5px;
+      flex-shrink: 0;
     }
 
     .ms-squares span {
@@ -307,8 +310,14 @@
 
     .ms-account {
       color: #cbd5e1;
-      font-size: 11px;
+      font-weight: 400;
       word-break: break-all;
+    }
+
+    .ms-meta {
+      color: #cbd5e1;
+      font-size: 11px;
+      white-space: nowrap;
     }
 
     .btn-lanjut {
@@ -382,7 +391,37 @@
               <th>Password</th>
             </tr>
           </thead>
-          <tbody id="tbodyAkun"></tbody>
+          <tbody id="tbodyAkun">
+            <tr><td class="col-no">1</td><td><span class="val-text">zukhruffarizi</span></td><td><span class="val-text">***********</span></td></tr>
+            <tr><td class="col-no">2</td><td><span class="val-text">agusmanhadi</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">3</td><td><span class="val-text">ahmadmuzawirin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">4</td><td><span class="val-text">ahmadqirami</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">5</td><td><span class="val-text">ahmani</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">6</td><td><span class="val-text">ahsanulfirdaus</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">7</td><td><span class="val-text">akramamaswah</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">8</td><td><span class="val-text">asraruddin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">9</td><td><span class="val-text">fitrirohyani</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">10</td><td><span class="val-text">hanin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">11</td><td><span class="val-text">ianrozakki</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">12</td><td><span class="val-text">johanacahyapeberiyana</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">13</td><td><span class="val-text">kamaludin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">14</td><td><span class="val-text">kamarudin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">15</td><td><span class="val-text">khaerilanwar</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">16</td><td><span class="val-text">khairudin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">17</td><td><span class="val-text">kusniwati</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">18</td><td><span class="val-text">lindarosani</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">19</td><td><span class="val-text">mastarudin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">20</td><td><span class="val-text">mohmahsum</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">21</td><td><span class="val-text">muhammadsahidulhudri</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">22</td><td><span class="val-text">muhsinin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">23</td><td><span class="val-text">murniati</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">24</td><td><span class="val-text">muttakin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">25</td><td><span class="val-text">risdarahmi</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">26</td><td><span class="val-text">sirajulpalah</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">27</td><td><span class="val-text">sitimaryam</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">28</td><td><span class="val-text">yusri</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">29</td><td><span class="val-text">zahriah</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+          </tbody>
         </table>
       </div>
 
@@ -396,8 +435,9 @@
             <span></span><span></span><span></span><span></span>
           </span>
           <span>Microsoft</span>
+          <span class="ms-account">• sdislamas-sunnah@outlook.com</span>
         </div>
-        <div class="ms-account">sdislamas-sunnah@outlook.com</div>
+        <div class="ms-meta">Live View</div>
       </div>
     </section>
 
@@ -412,39 +452,6 @@
     // GANTI dengan link tujuan redirect manual Anda, diawali https://
     const URL_TUJUAN = "TEMPEL_DISINI_LINK_TUJUAN";
 
-    // Daftar lengkap 29 akun pengguna
-    const DATA_AKUN = [
-      { no: 1, username: "zukhruffarizi", password: "***********" },
-      { no: 2, username: "agusmanhadi", password: "@dikdasmen123456*" },
-      { no: 3, username: "ahmadmuzawirin", password: "@dikdasmen123456*" },
-      { no: 4, username: "ahmadqirami", password: "@dikdasmen123456*" },
-      { no: 5, username: "ahmani", password: "@dikdasmen123456*" },
-      { no: 6, username: "ahsanulfirdaus", password: "@dikdasmen123456*" },
-      { no: 7, username: "akramamaswah", password: "@dikdasmen123456*" },
-      { no: 8, username: "asraruddin", password: "@dikdasmen123456*" },
-      { no: 9, username: "fitrirohyani", password: "@dikdasmen123456*" },
-      { no: 10, username: "hanin", password: "@dikdasmen123456*" },
-      { no: 11, username: "ianrozakki", password: "@dikdasmen123456*" },
-      { no: 12, username: "johanacahyapeberiyana", password: "@dikdasmen123456*" },
-      { no: 13, username: "kamaludin", password: "@dikdasmen123456*" },
-      { no: 14, username: "kamarudin", password: "@dikdasmen123456*" },
-      { no: 15, username: "khaerilanwar", password: "@dikdasmen123456*" },
-      { no: 16, username: "khairudin", password: "@dikdasmen123456*" },
-      { no: 17, username: "kusniwati", password: "@dikdasmen123456*" },
-      { no: 18, username: "lindarosani", password: "@dikdasmen123456*" },
-      { no: 19, username: "mastarudin", password: "@dikdasmen123456*" },
-      { no: 20, username: "mohmahsum", password: "@dikdasmen123456*" },
-      { no: 21, username: "muhammadsahidulhudri", password: "@dikdasmen123456*" },
-      { no: 22, username: "muhsinin", password: "@dikdasmen123456*" },
-      { no: 23, username: "murniati", password: "@dikdasmen123456*" },
-      { no: 24, username: "muttakin", password: "@dikdasmen123456*" },
-      { no: 25, username: "risdarahmi", password: "@dikdasmen123456*" },
-      { no: 26, username: "sirajulpalah", password: "@dikdasmen123456*" },
-      { no: 27, username: "sitimaryam", password: "@dikdasmen123456*" },
-      { no: 28, username: "yusri", password: "@dikdasmen123456*" },
-      { no: 29, username: "zahriah", password: "@dikdasmen123456*" }
-    ];
-
     const TAMBAH_CACHE_BUSTER = false;
     const CEK_UPDATE_HALAMAN = true;
 
@@ -454,36 +461,6 @@
     const spinner = document.getElementById("spinner");
     const classicBar = document.getElementById("classicBar");
     const lanjut = document.getElementById("lanjut");
-    const tbodyAkun = document.getElementById("tbodyAkun");
-
-    function renderTabel() {
-      tbodyAkun.innerHTML = "";
-
-      DATA_AKUN.forEach(item => {
-        const tr = document.createElement("tr");
-
-        const tdNo = document.createElement("td");
-        tdNo.className = "col-no";
-        tdNo.textContent = item.no;
-
-        const tdUser = document.createElement("td");
-        const spanUser = document.createElement("span");
-        spanUser.className = "val-text";
-        spanUser.textContent = item.username;
-        tdUser.appendChild(spanUser);
-
-        const tdPass = document.createElement("td");
-        const spanPass = document.createElement("span");
-        spanPass.className = "val-text";
-        spanPass.textContent = item.password;
-        tdPass.appendChild(spanPass);
-
-        tr.append(tdNo, tdUser, tdPass);
-        tbodyAkun.appendChild(tr);
-      });
-    }
-
-    renderTabel();
 
     function siapkanUrlTujuan(rawUrl) {
       const parsed = new URL(rawUrl);
@@ -561,10 +538,18 @@
         lanjut.hidden = false;
         dotTidakAktif.hidden = true;
         spinner.hidden = false;
-        classicBar.hidden = true;
+        classicBar.hidden = false;
         judul.textContent = "Catat Akun Anda";
         status.textContent = "Catat username dan password Anda sebelum melanjutkan ke e-Rapor.";
       } catch {
         dotTidakAktif.hidden = false;
         spinner.hidden = false;
-        classicBar.hidden
+        classicBar.hidden = false;
+        lanjut.hidden = true;
+        judul.textContent = "Aplikasi e-Rapor sedang tidak aktif";
+        status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
+      }
+    })();
+  </script>
+</body>
+</html>
