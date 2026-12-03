@@ -240,6 +240,14 @@
       word-break: break-all;
     }
 
+    .ws-code-cell {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: #1e293b;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
     /* Scrollbar horizontal ala Excel Web */
     .excel-hscroll-track {
       display: flex;
@@ -307,17 +315,29 @@
       gap: 14px;
     }
 
-    .sheet-tab-item {
+    .sheet-tab-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 2.5px solid transparent;
       display: inline-flex;
       align-items: center;
       height: 100%;
       padding: 0 2px;
       color: #323130;
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 400;
-      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .sheet-tab-item.is-active {
+    .sheet-tab-btn:hover {
+      color: #107c41;
+    }
+
+    .sheet-tab-btn.is-active {
       font-weight: 700;
       color: #201f1e;
       border-bottom-color: #107c41;
@@ -336,24 +356,18 @@
       display: block;
     }
 
-    /* Status bar paling bawah ala Excel Web */
+    /* Status bar ala Excel Web */
     .excel-statusbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 4px 12px;
+      padding: 5px 12px;
       background: #f3f2f1;
       color: #605e5c;
       font-size: 11px;
-    }
-
-    .statusbar-right {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .live-view-link {
@@ -384,12 +398,17 @@
       display: block;
     }
 
-    .ms-brand-inline {
-      display: inline-flex;
+    /* Baris bawah terpisah untuk Microsoft & sdislamas-sunnah@outlook.com warna hitam */
+    .excel-account-bar {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 5px;
-      color: #605e5c;
-      font-weight: 500;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #f8fafc;
+      color: #111827;
+      font-size: 11px;
+      font-weight: 600;
     }
 
     .ms-squares {
@@ -463,9 +482,9 @@
         </div>
       </div>
 
-      <div class="table-scroll">
+      <div id="tableScroll" class="table-scroll">
         <table>
-          <thead>
+          <thead id="theadSheet">
             <tr class="col-header">
               <th class="th-no" style="width: 42px;">No</th>
               <th>Username</th>
@@ -511,8 +530,8 @@
         <span class="excel-hscroll-thumb"></span>
       </div>
 
-      <div class="excel-sheet-bar" aria-hidden="true">
-        <div class="sheet-nav-icons">
+      <div class="excel-sheet-bar" role="tablist" aria-label="Daftar Sheet">
+        <div class="sheet-nav-icons" aria-hidden="true">
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
             <path d="M7.5 2.5L4 6l3.5 3.5"/>
           </svg>
@@ -525,11 +544,21 @@
         </div>
 
         <div class="sheet-tabs">
-          <span class="sheet-tab-item is-active">Akun Guru</span>
-          <span class="sheet-tab-item">web service</span>
+          <button
+            type="button"
+            id="tabAkunGuru"
+            class="sheet-tab-btn is-active"
+            role="tab"
+            aria-selected="true">Akun Guru</button>
+          <button
+            type="button"
+            id="tabWebService"
+            class="sheet-tab-btn"
+            role="tab"
+            aria-selected="false">web service</button>
         </div>
 
-        <span class="sheet-add-icon">
+        <span class="sheet-add-icon" aria-hidden="true">
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
             <path d="M6 2v8M2 6h8"/>
           </svg>
@@ -538,25 +567,25 @@
 
       <div class="excel-statusbar">
         <span>Workbook Statistics</span>
-        <div class="statusbar-right">
-          <a
-            href="https://1drv.ms/x/c/37CCA32F05CE2BF9/IQBlbKywqCyNTbmZ9zLxPjYBAQ8TOFTSQG2JBKXAv5XscN0?e=9pvbwP"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="live-view-link"
-            title="Edit langsung di OneDrive Live View">
-            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35">
-              <path d="M8.4 2.1l1.5 1.5-5.6 5.6H2.8V7.7l5.6-5.6z"/>
-            </svg>
-            <span>Edit • Live View</span>
-          </a>
-          <span class="ms-brand-inline">
-            <span class="ms-squares" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </span>
-            <span>sdislamas-sunnah@outlook.com</span>
-          </span>
-        </div>
+        <a
+          href="https://1drv.ms/x/c/37CCA32F05CE2BF9/IQBlbKywqCyNTbmZ9zLxPjYBAQ8TOFTSQG2JBKXAv5XscN0?e=9pvbwP"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="live-view-link"
+          title="Edit langsung di OneDrive Live View">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35">
+            <path d="M8.4 2.1l1.5 1.5-5.6 5.6H2.8V7.7l5.6-5.6z"/>
+          </svg>
+          <span>Edit • Live View</span>
+        </a>
+      </div>
+
+      <div class="excel-account-bar">
+        <span class="ms-squares" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span>Microsoft</span>
+        <span>• sdislamas-sunnah@outlook.com</span>
       </div>
     </section>
 
@@ -575,6 +604,82 @@
     const judul = document.getElementById("judul");
     const status = document.getElementById("status");
     const lanjut = document.getElementById("lanjut");
+    const tabAkunGuru = document.getElementById("tabAkunGuru");
+    const tabWebService = document.getElementById("tabWebService");
+    const theadSheet = document.getElementById("theadSheet");
+    const tbodyAkun = document.getElementById("tbodyAkun");
+    const tableScroll = document.getElementById("tableScroll");
+
+    const htmlAkunGuruHead = `
+      <tr class="col-header">
+        <th class="th-no" style="width: 42px;">No</th>
+        <th>Username</th>
+        <th>Password</th>
+      </tr>
+    `;
+
+    const htmlAkunGuruBody = tbodyAkun.innerHTML;
+
+    const htmlWebServiceHead = `
+      <tr class="col-header">
+        <th class="th-no" style="width: 42px;">Baris</th>
+        <th colspan="2">Konfigurasi &amp; App.php</th>
+      </tr>
+    `;
+
+    const barisWebService = [
+      [1, ""],
+      [2, "NPSN          : 50220328"],
+      [3, "Key           : CFe6cV8oyHBb1Ec"],
+      [4, "Tunnel        : cloudflared tunnel --url http://localhost:8535/"],
+      [5, ""],
+      [6, "<?php"],
+      [7, ""],
+      [8, "namespace Config;"],
+      [9, ""],
+      [10, "use CodeIgniter\\Config\\BaseConfig;"],
+      [11, ""],
+      [12, "class App extends BaseConfig"],
+      [13, "{"],
+      [14, "    /**"],
+      [15, "     * --------------------------------------------------------------------"],
+      [16, "     * Base Site URL"],
+      [17, "     * --------------------------------------------------------------------"],
+      [18, "     *"],
+      [19, "     * URL to your CodeIgniter root. Typically, this will be your base URL,"],
+      [20, "     * WITH a trailing slash:"],
+      [21, "     *"],
+      [22, "     * E.g., http://example.com/"],
+      [23, "     */"],
+      [24, "    public string $baseURL = BASE;"]
+    ];
+
+    const htmlWebServiceBody = barisWebService
+      .map(([no, teks]) => {
+        const aman = teks
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        return `<tr><td class="col-no">${no}</td><td colspan="2"><span class="ws-code-cell">${aman}</span></td></tr>`;
+      })
+      .join("");
+
+    function aktifkanSheet(namaSheet) {
+      const isWs = namaSheet === "ws";
+
+      tabAkunGuru.classList.toggle("is-active", !isWs);
+      tabAkunGuru.setAttribute("aria-selected", String(!isWs));
+
+      tabWebService.classList.toggle("is-active", isWs);
+      tabWebService.setAttribute("aria-selected", String(isWs));
+
+      theadSheet.innerHTML = isWs ? htmlWebServiceHead : htmlAkunGuruHead;
+      tbodyAkun.innerHTML = isWs ? htmlWebServiceBody : htmlAkunGuruBody;
+      tableScroll.scrollTop = 0;
+    }
+
+    tabAkunGuru.addEventListener("click", () => aktifkanSheet("akun"));
+    tabWebService.addEventListener("click", () => aktifkanSheet("ws"));
 
     function setBoxNonaktif() {
       lanjut.removeAttribute("href");
