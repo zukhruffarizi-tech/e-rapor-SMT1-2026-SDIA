@@ -185,6 +185,49 @@
       display: block;
     }
 
+    /* Live View di pojok kanan header Microsoft 365 + indikator aktif berkedip */
+    .live-view-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      transition: background 0.15s ease;
+    }
+
+    .live-view-link:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #86efac;
+      box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.85);
+      animation: kedipAktif 1.6s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes kedipAktif {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.85);
+      }
+      50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+        box-shadow: 0 0 0 5px rgba(134, 239, 172, 0);
+      }
+    }
+
     .table-scroll {
       max-height: 270px;
       overflow: auto;
@@ -302,29 +345,13 @@
       word-break: break-all;
     }
 
-    .live-view-link {
-      color: #e5e7eb;
-      font-size: 11px;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .live-view-link:hover {
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-    }
-
     [hidden] {
       display: none !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .zkhrf-box {
+      .zkhrf-box,
+      .live-dot {
         animation: none;
       }
     }
@@ -371,6 +398,16 @@
           </svg>
           <span>Microsoft 365</span>
         </div>
+
+        <a
+          href="https://1drv.ms/x/c/37CCA32F05CE2BF9/IQBlbKywqCyNTbmZ9zLxPjYBAQ8TOFTSQG2JBKXAv5XscN0?e=9pvbwP"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="live-view-link"
+          title="Buka Live View di OneDrive">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Live View</span>
+        </a>
       </div>
 
       <div class="table-scroll">
@@ -428,12 +465,6 @@
           <span>Microsoft</span>
           <span class="ms-account">• sdislamas-sunnah@outlook.com</span>
         </div>
-        <a
-          href="https://1drv.ms/x/c/37CCA32F05CE2BF9/IQBlbKywqCyNTbmZ9zLxPjYBAQ8TOFTSQG2JBKXAv5XscN0?e=9pvbwP"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="live-view-link"
-          title="Buka Live View di OneDrive">Live View</a>
       </div>
     </section>
 
