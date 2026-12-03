@@ -21,28 +21,18 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 18px 14px;
+      padding: 20px 14px;
       background: #f4f7fb;
       color: #172033;
       font-family: system-ui, -apple-system, sans-serif;
     }
 
-    .card {
-      position: relative;
-      width: 100%;
-      max-width: 520px;
-      padding: 46px 18px 26px;
-      text-align: center;
-      background: #ffffff;
-      border-radius: 20px;
-      box-shadow: 0 12px 40px rgba(23, 32, 51, 0.08);
-    }
-
-    /* Baris pojok kiri atas: 5 kotak z k h r f + tulisan redirect link */
+    /* Pojok kiri atas website (di luar box putih) */
     .top-corner {
-      position: absolute;
+      position: fixed;
       top: 14px;
       left: 16px;
+      z-index: 20;
       display: flex;
       align-items: center;
       gap: 7px;
@@ -97,192 +87,47 @@
       }
     }
 
+    .card {
+      width: 100%;
+      max-width: 520px;
+      padding: 34px 24px;
+      text-align: center;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(23, 32, 51, 0.08);
+    }
+
     h1 {
-      font-size: 20px;
+      font-size: 21px;
       line-height: 1.3;
       margin-bottom: 8px;
     }
 
     p.sub {
-      color: #475569;
+      color: #64748b;
       font-size: 13.5px;
       line-height: 1.5;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
-    .excel-panel {
-      margin: 10px 0 18px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #ffffff;
-      text-align: left;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    }
-
-    .excel-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 11px;
-      background: #107c41;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .excel-topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .excel-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.18);
-      font-weight: 800;
-      font-size: 11px;
-    }
-
-    .table-scroll {
-      max-height: 270px;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
+    .green-bar {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-
-    thead tr.col-header th {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      background: #f1f5f9;
-      color: #0f172a;
-      font-weight: 700;
-      padding: 7px 9px;
-      border: 1px solid #cbd5e1;
-      white-space: nowrap;
-      text-align: left;
-    }
-
-    thead tr.col-header th.th-no {
-      text-align: center;
-    }
-
-    tbody td {
-      padding: 6px 9px;
-      border: 1px solid #e2e8f0;
-      color: #0f172a;
-      vertical-align: middle;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
-    tbody tr:hover {
-      background: #f0fdf4;
-    }
-
-    .col-no {
-      text-align: center;
-      width: 42px;
-      color: #475569;
-      font-weight: 600;
-    }
-
-    .val-text {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      word-break: break-all;
-    }
-
-    .sheet-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      background: #f8fafc;
-      border-top: 1px solid #cbd5e1;
-      font-size: 11.5px;
-    }
-
-    .sheet-tab {
-      padding: 3px 10px;
-      background: #ffffff;
-      color: #107c41;
-      font-weight: 700;
-      border-bottom: 2px solid #107c41;
-      border-radius: 4px 4px 0 0;
-    }
-
-    .ms-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 11px;
-      background: #242424;
-      color: #e5e7eb;
-      font-size: 11px;
-    }
-
-    .ms-brand {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-    }
-
-    .ms-squares {
-      display: inline-grid;
-      grid-template-columns: repeat(2, 5px);
-      gap: 1.5px;
-      flex-shrink: 0;
-    }
-
-    .ms-squares span {
-      width: 5px;
-      height: 5px;
-      display: block;
-    }
-    .ms-squares span:nth-child(1) { background: #f25022; }
-    .ms-squares span:nth-child(2) { background: #7fba00; }
-    .ms-squares span:nth-child(3) { background: #00a4ef; }
-    .ms-squares span:nth-child(4) { background: #ffb900; }
-
-    .ms-account {
-      color: #cbd5e1;
-      font-weight: 400;
-      word-break: break-all;
-    }
-
-    .ms-meta {
-      color: #cbd5e1;
-      font-size: 11px;
-      white-space: nowrap;
+      height: 8px;
+      border-radius: 999px;
+      background: #15803d;
     }
 
     .box-erapor {
       display: block;
       width: 100%;
-      padding: 13px 20px;
+      margin-top: 14px;
+      padding: 12px 18px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       text-decoration: none;
       text-align: center;
-      transition: background 0.2s ease, transform 0.15s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease, transform 0.15s ease, color 0.2s ease;
     }
 
     .box-erapor.is-disabled {
@@ -305,11 +150,6 @@
 
     .box-erapor.is-active:hover {
       background: #1e40af;
-      border-color: #1e40af;
-    }
-
-    .box-erapor.is-active:active {
-      transform: scale(0.99);
     }
 
     [hidden] {
@@ -325,25 +165,152 @@
 </head>
 
 <body>
-  <main class="card">
-    <div class="top-corner">
-      <div id="spinner" class="zkhrf-loader" aria-hidden="true">
-        <div class="zkhrf-box">z</div>
-        <div class="zkhrf-box">k</div>
-        <div class="zkhrf-box">h</div>
-        <div class="zkhrf-box">r</div>
-        <div class="zkhrf-box">f</div>
-      </div>
-      <span class="redirect-tag">redirect link</span>
+  <div class="top-corner">
+    <div id="spinner" class="zkhrf-loader" aria-hidden="true">
+      <div class="zkhrf-box">z</div>
+      <div class="zkhrf-box">k</div>
+      <div class="zkhrf-box">h</div>
+      <div class="zkhrf-box">r</div>
+      <div class="zkhrf-box">f</div>
     </div>
+    <span class="redirect-tag">redirect link</span>
+  </div>
 
+  <main class="card">
     <h1 id="judul">Sedang Tidak Aktif</h1>
-
     <p id="status" class="sub" role="status" aria-live="polite" aria-atomic="true">
       Alamat tujuan belum diatur atau tidak valid.
     </p>
+    <div id="greenBar" class="green-bar" aria-hidden="true"></div>
 
-    <section class="excel-panel" aria-label="Daftar Akun Pengguna">
-      <div class="excel-topbar">
-        <div class="excel-topbar-left">
-          <span class
+    <a
+      id="lanjut"
+      class="box-erapor is-disabled"
+      role="button"
+      tabindex="-1"
+      aria-disabled="true"
+      rel="noreferrer">Lanjut ke e-Rapor</a>
+
+    <noscript>
+      <p class="sub">Aktifkan JavaScript untuk menyiapkan tautan tujuan.</p>
+    </noscript>
+  </main>
+
+  <script>
+    // GANTI dengan link tujuan redirect manual Anda, diawali https://
+    const URL_TUJUAN = "TEMPEL_DISINI_LINK_TUJUAN";
+
+    const TAMBAH_CACHE_BUSTER = false;
+    const CEK_UPDATE_HALAMAN = true;
+
+    const judul = document.getElementById("judul");
+    const status = document.getElementById("status");
+    const lanjut = document.getElementById("lanjut");
+
+    function setBoxNonaktif() {
+      lanjut.removeAttribute("href");
+      lanjut.setAttribute("aria-disabled", "true");
+      lanjut.setAttribute("tabindex", "-1");
+      lanjut.classList.remove("is-active");
+      lanjut.classList.add("is-disabled");
+    }
+
+    function setBoxAktif(urlHref) {
+      lanjut.href = urlHref;
+      lanjut.setAttribute("aria-disabled", "false");
+      lanjut.removeAttribute("tabindex");
+      lanjut.classList.remove("is-disabled");
+      lanjut.classList.add("is-active");
+    }
+
+    lanjut.addEventListener("click", (e) => {
+      if (lanjut.getAttribute("aria-disabled") === "true" || !lanjut.href) {
+        e.preventDefault();
+      }
+    });
+
+    function siapkanUrlTujuan(rawUrl) {
+      const parsed = new URL(rawUrl);
+
+      if (
+        !["https:", "http:"].includes(parsed.protocol) ||
+        parsed.username ||
+        parsed.password
+      ) {
+        throw new Error("Alamat tujuan tidak valid.");
+      }
+
+      const asal = new URL(window.location.href);
+      const halaman = url => url.pathname.replace(/\/index\.html$/, "/");
+
+      if (
+        parsed.origin === asal.origin &&
+        halaman(parsed) === halaman(asal)
+      ) {
+        throw new Error("Tujuan mengarah ke halaman ini.");
+      }
+
+      if (TAMBAH_CACHE_BUSTER) {
+        parsed.searchParams.set("_cb", Date.now().toString());
+      }
+
+      return parsed;
+    }
+
+    async function cekDanSinkronkanHalamanTerbaru() {
+      if (!CEK_UPDATE_HALAMAN || window.location.protocol === "file:") {
+        return false;
+      }
+
+      const currentUrl = new URL(window.location.href);
+      if (currentUrl.searchParams.has("_sync")) {
+        return false;
+      }
+
+      try {
+        const probeUrl = new URL(window.location.href);
+        probeUrl.searchParams.delete("_sync");
+        probeUrl.searchParams.set("_ver", Date.now().toString());
+
+        const res = await fetch(probeUrl.href, {
+          method: "GET",
+          cache: "no-store",
+          referrerPolicy: "no-referrer"
+        });
+
+        if (!res.ok) return false;
+
+        const htmlTerbaru = await res.text();
+        const match = htmlTerbaru.match(/const\s+URL_TUJUAN\s*=\s*["']([^"']*)["']/);
+        const urlBaruDiServer = match ? match[1].trim() : "";
+
+        if (urlBaruDiServer && urlBaruDiServer !== URL_TUJUAN.trim()) {
+          currentUrl.searchParams.set("_sync", Date.now().toString());
+          window.location.replace(currentUrl.href);
+          return true;
+        }
+      } catch {}
+
+      return false;
+    }
+
+    (async () => {
+      const sedangSinkron = await cekDanSinkronkanHalamanTerbaru();
+      if (sedangSinkron) return;
+
+      try {
+        const tujuan = siapkanUrlTujuan(URL_TUJUAN);
+        setBoxAktif(tujuan.href);
+        judul.hidden = true;
+        status.hidden = true;
+      } catch {
+        setBoxNonaktif();
+        judul.hidden = false;
+        status.hidden = false;
+        judul.textContent = "Sedang Tidak Aktif";
+        status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
+      }
+    })();
+  </script>
+</body>
+</html>
