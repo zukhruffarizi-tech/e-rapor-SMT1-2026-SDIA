@@ -28,62 +28,72 @@
     }
 
     .card {
+      position: relative;
       width: 100%;
       max-width: 520px;
-      padding: 28px 18px;
+      padding: 46px 18px 26px;
       text-align: center;
       background: #ffffff;
       border-radius: 20px;
       box-shadow: 0 12px 40px rgba(23, 32, 51, 0.08);
     }
 
-    .zkhrf-loader {
+    /* Baris pojok kiri atas: 5 kotak z k h r f + tulisan redirect link */
+    .top-corner {
+      position: absolute;
+      top: 14px;
+      left: 16px;
       display: flex;
-      justify-content: center;
       align-items: center;
       gap: 7px;
-      margin: 0 auto 16px;
-      min-height: 46px;
+    }
+
+    .zkhrf-loader {
+      display: flex;
+      align-items: center;
+      gap: 3px;
     }
 
     .zkhrf-box {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 9.5px;
       text-transform: uppercase;
       color: #ffffff;
-      background: linear-gradient(145deg, #1d4ed8, #3b82f6 55%, #93c5fd);
-      background-size: 180% 180%;
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
-      animation: slidePutarBiru 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      background: linear-gradient(145deg, #1d4ed8, #3b82f6 65%, #93c5fd);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+      animation: jiggleHalus 2.6s ease-in-out infinite;
     }
 
     .zkhrf-box:nth-child(1) { animation-delay: 0s; }
-    .zkhrf-box:nth-child(2) { animation-delay: 0.14s; }
-    .zkhrf-box:nth-child(3) { animation-delay: 0.28s; }
-    .zkhrf-box:nth-child(4) { animation-delay: 0.42s; }
-    .zkhrf-box:nth-child(5) { animation-delay: 0.56s; }
+    .zkhrf-box:nth-child(2) { animation-delay: 0.12s; }
+    .zkhrf-box:nth-child(3) { animation-delay: 0.24s; }
+    .zkhrf-box:nth-child(4) { animation-delay: 0.36s; }
+    .zkhrf-box:nth-child(5) { animation-delay: 0.48s; }
 
-    @keyframes slidePutarBiru {
+    .redirect-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.2px;
+    }
+
+    @keyframes jiggleHalus {
       0%, 100% {
-        transform: translateX(0) rotate(0deg);
-        background-position: 0% 50%;
+        transform: translate(0, 0) rotate(0deg);
       }
       25% {
-        transform: translateX(6px) rotate(12deg);
-        background-position: 50% 50%;
+        transform: translate(1.5px, -1px) rotate(4deg);
       }
       50% {
-        transform: translateX(0) rotate(0deg);
-        background-position: 100% 50%;
+        transform: translate(0, 0) rotate(0deg);
       }
       75% {
-        transform: translateX(-6px) rotate(-12deg);
-        background-position: 50% 50%;
+        transform: translate(-1.5px, 1px) rotate(-4deg);
       }
     }
 
@@ -263,7 +273,6 @@
       white-space: nowrap;
     }
 
-    /* Box Lanjut ke e-Rapor */
     .box-erapor {
       display: block;
       width: 100%;
@@ -276,7 +285,6 @@
       transition: background 0.2s ease, transform 0.15s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    /* Kondisi belum ada link / tidak valid (abu-abu & unclickable) */
     .box-erapor.is-disabled {
       background: #e2e8f0;
       color: #64748b;
@@ -286,7 +294,6 @@
       user-select: none;
     }
 
-    /* Kondisi link sudah valid (aktif & clickable) */
     .box-erapor.is-active {
       background: #1d4ed8;
       color: #ffffff;
@@ -319,12 +326,15 @@
 
 <body>
   <main class="card">
-    <div id="spinner" class="zkhrf-loader" aria-hidden="true">
-      <div class="zkhrf-box">z</div>
-      <div class="zkhrf-box">k</div>
-      <div class="zkhrf-box">h</div>
-      <div class="zkhrf-box">r</div>
-      <div class="zkhrf-box">f</div>
+    <div class="top-corner">
+      <div id="spinner" class="zkhrf-loader" aria-hidden="true">
+        <div class="zkhrf-box">z</div>
+        <div class="zkhrf-box">k</div>
+        <div class="zkhrf-box">h</div>
+        <div class="zkhrf-box">r</div>
+        <div class="zkhrf-box">f</div>
+      </div>
+      <span class="redirect-tag">redirect link</span>
     </div>
 
     <h1 id="judul">Sedang Tidak Aktif</h1>
@@ -336,202 +346,4 @@
     <section class="excel-panel" aria-label="Daftar Akun Pengguna">
       <div class="excel-topbar">
         <div class="excel-topbar-left">
-          <span class="excel-badge">X</span>
-          <span>Excel 365</span>
-        </div>
-      </div>
-
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr class="col-header">
-              <th class="th-no" style="width: 42px;">No</th>
-              <th>Username</th>
-              <th>Password</th>
-            </tr>
-          </thead>
-          <tbody id="tbodyAkun">
-            <tr><td class="col-no">1</td><td><span class="val-text">zukhruffarizi</span></td><td><span class="val-text">***********</span></td></tr>
-            <tr><td class="col-no">2</td><td><span class="val-text">agusmanhadi</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">3</td><td><span class="val-text">ahmadmuzawirin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">4</td><td><span class="val-text">ahmadqirami</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">5</td><td><span class="val-text">ahmani</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">6</td><td><span class="val-text">ahsanulfirdaus</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">7</td><td><span class="val-text">akramamaswah</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">8</td><td><span class="val-text">asraruddin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">9</td><td><span class="val-text">fitrirohyani</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">10</td><td><span class="val-text">hanin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">11</td><td><span class="val-text">ianrozakki</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">12</td><td><span class="val-text">johanacahyapeberiyana</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">13</td><td><span class="val-text">kamaludin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">14</td><td><span class="val-text">kamarudin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">15</td><td><span class="val-text">khaerilanwar</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">16</td><td><span class="val-text">khairudin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">17</td><td><span class="val-text">kusniwati</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">18</td><td><span class="val-text">lindarosani</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">19</td><td><span class="val-text">mastarudin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">20</td><td><span class="val-text">mohmahsum</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">21</td><td><span class="val-text">muhammadsahidulhudri</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">22</td><td><span class="val-text">muhsinin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">23</td><td><span class="val-text">murniati</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">24</td><td><span class="val-text">muttakin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">25</td><td><span class="val-text">risdarahmi</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">26</td><td><span class="val-text">sirajulpalah</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">27</td><td><span class="val-text">sitimaryam</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">28</td><td><span class="val-text">yusri</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-            <tr><td class="col-no">29</td><td><span class="val-text">zahriah</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="sheet-bar">
-        <span class="sheet-tab">Sheet1</span>
-      </div>
-
-      <div class="ms-footer">
-        <div class="ms-brand">
-          <span class="ms-squares" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span>Microsoft</span>
-          <span class="ms-account">• sdislamas-sunnah@outlook.com</span>
-        </div>
-        <div class="ms-meta">Live View</div>
-      </div>
-    </section>
-
-    <a
-      id="lanjut"
-      class="box-erapor is-disabled"
-      role="button"
-      tabindex="-1"
-      aria-disabled="true"
-      rel="noreferrer">Lanjut ke e-Rapor</a>
-
-    <noscript>
-      <p class="sub">Aktifkan JavaScript untuk menyiapkan tautan tujuan.</p>
-    </noscript>
-  </main>
-
-  <script>
-    // GANTI dengan link tujuan redirect manual Anda, diawali https://
-    const URL_TUJUAN = "Tempel_Link_disini";
-
-    const TAMBAH_CACHE_BUSTER = false;
-    const CEK_UPDATE_HALAMAN = true;
-
-    const judul = document.getElementById("judul");
-    const status = document.getElementById("status");
-    const spinner = document.getElementById("spinner");
-    const lanjut = document.getElementById("lanjut");
-
-    function setBoxNonaktif() {
-      lanjut.removeAttribute("href");
-      lanjut.setAttribute("aria-disabled", "true");
-      lanjut.setAttribute("tabindex", "-1");
-      lanjut.classList.remove("is-active");
-      lanjut.classList.add("is-disabled");
-    }
-
-    function setBoxAktif(urlHref) {
-      lanjut.href = urlHref;
-      lanjut.setAttribute("aria-disabled", "false");
-      lanjut.removeAttribute("tabindex");
-      lanjut.classList.remove("is-disabled");
-      lanjut.classList.add("is-active");
-    }
-
-    lanjut.addEventListener("click", (e) => {
-      if (lanjut.getAttribute("aria-disabled") === "true" || !lanjut.href) {
-        e.preventDefault();
-      }
-    });
-
-    function siapkanUrlTujuan(rawUrl) {
-      const parsed = new URL(rawUrl);
-
-      if (
-        !["https:", "http:"].includes(parsed.protocol) ||
-        parsed.username ||
-        parsed.password
-      ) {
-        throw new Error("Alamat tujuan tidak valid.");
-      }
-
-      const asal = new URL(window.location.href);
-      const halaman = url => url.pathname.replace(/\/index\.html$/, "/");
-
-      if (
-        parsed.origin === asal.origin &&
-        halaman(parsed) === halaman(asal)
-      ) {
-        throw new Error("Tujuan mengarah ke halaman ini.");
-      }
-
-      if (TAMBAH_CACHE_BUSTER) {
-        parsed.searchParams.set("_cb", Date.now().toString());
-      }
-
-      return parsed;
-    }
-
-    async function cekDanSinkronkanHalamanTerbaru() {
-      if (!CEK_UPDATE_HALAMAN || window.location.protocol === "file:") {
-        return false;
-      }
-
-      const currentUrl = new URL(window.location.href);
-      if (currentUrl.searchParams.has("_sync")) {
-        return false;
-      }
-
-      try {
-        const probeUrl = new URL(window.location.href);
-        probeUrl.searchParams.delete("_sync");
-        probeUrl.searchParams.set("_ver", Date.now().toString());
-
-        const res = await fetch(probeUrl.href, {
-          method: "GET",
-          cache: "no-store",
-          referrerPolicy: "no-referrer"
-        });
-
-        if (!res.ok) return false;
-
-        const htmlTerbaru = await res.text();
-        const match = htmlTerbaru.match(/const\s+URL_TUJUAN\s*=\s*["']([^"']*)["']/);
-        const urlBaruDiServer = match ? match[1].trim() : "";
-
-        if (urlBaruDiServer && urlBaruDiServer !== URL_TUJUAN.trim()) {
-          currentUrl.searchParams.set("_sync", Date.now().toString());
-          window.location.replace(currentUrl.href);
-          return true;
-        }
-      } catch {}
-
-      return false;
-    }
-
-    (async () => {
-      const sedangSinkron = await cekDanSinkronkanHalamanTerbaru();
-      if (sedangSinkron) return;
-
-      try {
-        const tujuan = siapkanUrlTujuan(URL_TUJUAN);
-
-        setBoxAktif(tujuan.href);
-        spinner.hidden = false;
-        judul.hidden = true;
-        status.hidden = true;
-      } catch {
-        setBoxNonaktif();
-        spinner.hidden = false;
-        judul.hidden = false;
-        status.hidden = false;
-        judul.textContent = "Sedang Tidak Aktif";
-        status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
-      }
-    })();
-  </script>
-</body>
-</html>
+          <span class
