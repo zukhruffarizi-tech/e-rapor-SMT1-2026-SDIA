@@ -21,7 +21,7 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 20px 14px;
+      padding: 18px 14px;
       background: #f4f7fb;
       color: #172033;
       font-family: system-ui, -apple-system, sans-serif;
@@ -29,8 +29,8 @@
 
     .card {
       width: 100%;
-      max-width: 680px;
-      padding: 32px 20px;
+      max-width: 520px;
+      padding: 28px 18px;
       text-align: center;
       background: #ffffff;
       border-radius: 20px;
@@ -41,19 +41,19 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 8px;
-      margin: 0 auto 18px;
-      min-height: 50px;
+      gap: 7px;
+      margin: 0 auto 16px;
+      min-height: 46px;
     }
 
     .zkhrf-box {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       text-transform: uppercase;
       color: #ffffff;
       background: linear-gradient(145deg, #1d4ed8, #3b82f6 55%, #93c5fd);
@@ -91,19 +91,19 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
     h1 {
-      font-size: 22px;
+      font-size: 20px;
       line-height: 1.3;
     }
 
     .status-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 999px;
       background: #ef4444;
       box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65);
@@ -126,15 +126,15 @@
 
     p.sub {
       color: #475569;
-      font-size: 14px;
-      line-height: 1.55;
+      font-size: 13.5px;
+      line-height: 1.5;
       margin-bottom: 14px;
     }
 
     .classic-bar {
-      width: 180px;
+      width: 160px;
       height: 5px;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -157,13 +157,13 @@
     }
 
     .excel-panel {
-      margin: 14px 0 20px;
+      margin: 12px 0 18px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       overflow: hidden;
       background: #ffffff;
       text-align: left;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
 
     .excel-topbar {
@@ -171,7 +171,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 12px;
+      padding: 7px 11px;
       background: #107c41;
       color: #ffffff;
       font-size: 12px;
@@ -181,29 +181,23 @@
     .excel-topbar-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .excel-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 4px;
       background: rgba(255, 255, 255, 0.18);
       font-weight: 800;
-      font-size: 12px;
-    }
-
-    .excel-subbadge {
       font-size: 11px;
-      opacity: 0.9;
-      font-weight: 500;
     }
 
     .table-scroll {
-      max-height: 380px;
+      max-height: 270px;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
     }
@@ -211,7 +205,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
     thead tr.col-header th {
@@ -221,7 +215,7 @@
       background: #f1f5f9;
       color: #0f172a;
       font-weight: 700;
-      padding: 8px 10px;
+      padding: 7px 9px;
       border: 1px solid #cbd5e1;
       white-space: nowrap;
       text-align: left;
@@ -232,7 +226,7 @@
     }
 
     tbody td {
-      padding: 7px 10px;
+      padding: 6px 9px;
       border: 1px solid #e2e8f0;
       color: #0f172a;
       vertical-align: middle;
@@ -246,59 +240,29 @@
 
     .col-no {
       text-align: center;
-      width: 48px;
+      width: 42px;
       color: #475569;
       font-weight: 600;
     }
 
-    .cell-copy {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
     .val-text {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       word-break: break-all;
-    }
-
-    .btn-copy {
-      flex-shrink: 0;
-      padding: 4px 8px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      background: #ffffff;
-      color: #1e293b;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-copy:hover {
-      background: #e2e8f0;
-    }
-
-    .btn-copy.copied {
-      background: #107c41;
-      border-color: #107c41;
-      color: #ffffff;
     }
 
     .sheet-bar {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 10px;
+      padding: 5px 10px;
       background: #f8fafc;
       border-top: 1px solid #cbd5e1;
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
     .sheet-tab {
-      padding: 4px 12px;
+      padding: 3px 10px;
       background: #ffffff;
       color: #107c41;
       font-weight: 700;
@@ -312,10 +276,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 12px;
+      padding: 7px 11px;
       background: #242424;
       color: #e5e7eb;
-      font-size: 11.5px;
+      font-size: 11px;
     }
 
     .ms-brand {
@@ -341,18 +305,20 @@
     .ms-squares span:nth-child(3) { background: #00a4ef; }
     .ms-squares span:nth-child(4) { background: #ffb900; }
 
-    .ms-meta {
+    .ms-account {
       color: #cbd5e1;
       font-size: 11px;
+      word-break: break-all;
     }
 
     .btn-lanjut {
       display: inline-block;
-      padding: 12px 22px;
+      padding: 11px 20px;
       border-radius: 12px;
       background: #1d4ed8;
       color: #ffffff;
       font-weight: 600;
+      font-size: 13.5px;
       text-decoration: none;
       transition: background 0.2s ease, transform 0.15s ease;
     }
@@ -403,16 +369,15 @@
       <div class="excel-topbar">
         <div class="excel-topbar-left">
           <span class="excel-badge">X</span>
-          <span>Microsoft Excel 365</span>
+          <span>Excel 365</span>
         </div>
-        <span class="excel-subbadge">Workbook View</span>
       </div>
 
       <div class="table-scroll">
         <table>
           <thead>
             <tr class="col-header">
-              <th class="th-no" style="width: 48px;">No</th>
+              <th class="th-no" style="width: 42px;">No</th>
               <th>Username</th>
               <th>Password</th>
             </tr>
@@ -430,9 +395,9 @@
           <span class="ms-squares" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
           </span>
-          <span>Microsoft Excel • Microsoft 365</span>
+          <span>Microsoft</span>
         </div>
-        <div class="ms-meta">Data Akun E-Rapor • Live View</div>
+        <div class="ms-account">sdislamas-sunnah@outlook.com</div>
       </div>
     </section>
 
@@ -445,7 +410,7 @@
 
   <script>
     // GANTI dengan link tujuan redirect manual Anda, diawali https://
-    const URL_TUJUAN = "Tempel_link_Disini";
+    const URL_TUJUAN = "TEMPEL_DISINI_LINK_TUJUAN";
 
     // Daftar lengkap 29 akun pengguna
     const DATA_AKUN = [
@@ -491,41 +456,6 @@
     const lanjut = document.getElementById("lanjut");
     const tbodyAkun = document.getElementById("tbodyAkun");
 
-    function salinTeks(teks, tombol) {
-      const beriFeedback = () => {
-        const labelAsli = tombol.dataset.label || "Salin";
-        tombol.textContent = "Tersalin";
-        tombol.classList.add("copied");
-        setTimeout(() => {
-          tombol.textContent = labelAsli;
-          tombol.classList.remove("copied");
-        }, 1400);
-      };
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(teks).then(beriFeedback).catch(() => {
-          salinFallback(teks, beriFeedback);
-        });
-      } else {
-        salinFallback(teks, beriFeedback);
-      }
-    }
-
-    function salinFallback(teks, callback) {
-      const area = document.createElement("textarea");
-      area.value = teks;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      try {
-        document.execCommand("copy");
-      } catch {}
-      document.body.removeChild(area);
-      if (callback) callback();
-    }
-
     function renderTabel() {
       tbodyAkun.innerHTML = "";
 
@@ -537,34 +467,16 @@
         tdNo.textContent = item.no;
 
         const tdUser = document.createElement("td");
-        const boxUser = document.createElement("div");
-        boxUser.className = "cell-copy";
         const spanUser = document.createElement("span");
         spanUser.className = "val-text";
         spanUser.textContent = item.username;
-        const btnUser = document.createElement("button");
-        btnUser.type = "button";
-        btnUser.className = "btn-copy";
-        btnUser.dataset.label = "Salin";
-        btnUser.textContent = "Salin";
-        btnUser.addEventListener("click", () => salinTeks(item.username, btnUser));
-        boxUser.append(spanUser, btnUser);
-        tdUser.appendChild(boxUser);
+        tdUser.appendChild(spanUser);
 
         const tdPass = document.createElement("td");
-        const boxPass = document.createElement("div");
-        boxPass.className = "cell-copy";
         const spanPass = document.createElement("span");
         spanPass.className = "val-text";
         spanPass.textContent = item.password;
-        const btnPass = document.createElement("button");
-        btnPass.type = "button";
-        btnPass.className = "btn-copy";
-        btnPass.dataset.label = "Salin";
-        btnPass.textContent = "Salin";
-        btnPass.addEventListener("click", () => salinTeks(item.password, btnPass));
-        boxPass.append(spanPass, btnPass);
-        tdPass.appendChild(boxPass);
+        tdPass.appendChild(spanPass);
 
         tr.append(tdNo, tdUser, tdPass);
         tbodyAkun.appendChild(tr);
@@ -655,12 +567,4 @@
       } catch {
         dotTidakAktif.hidden = false;
         spinner.hidden = false;
-        classicBar.hidden = true;
-        lanjut.hidden = true;
-        judul.textContent = "Aplikasi e-Rapor sedang tidak aktif";
-        status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
-      }
-    })();
-  </script>
-</body>
-</html>
+        classicBar.hidden
