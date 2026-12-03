@@ -196,7 +196,7 @@
     }
 
     .table-scroll {
-      max-height: 310px;
+      max-height: 360px;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
     }
@@ -205,15 +205,6 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-    }
-
-    .sheet-title-row th {
-      background: #dbeafe;
-      color: #0f172a;
-      font-weight: 700;
-      text-align: center;
-      padding: 8px 10px;
-      border-bottom: 1px solid #cbd5e1;
     }
 
     thead tr.col-header th {
@@ -226,6 +217,11 @@
       padding: 8px 10px;
       border: 1px solid #cbd5e1;
       white-space: nowrap;
+      text-align: left;
+    }
+
+    thead tr.col-header th.th-no {
+      text-align: center;
     }
 
     tbody td {
@@ -393,7 +389,7 @@
     <div id="classicBar" class="classic-bar" aria-hidden="true"></div>
 
     <!-- Tabel HTML dengan nuansa Microsoft Excel & Microsoft 365 -->
-    <section class="excel-panel" aria-label="Daftar Pengguna Guru Aktif">
+    <section class="excel-panel" aria-label="Daftar Akun Pengguna">
       <div class="excel-topbar">
         <div class="excel-topbar-left">
           <span class="excel-badge">X</span>
@@ -407,18 +403,15 @@
           type="search"
           id="cariAkun"
           class="search-input"
-          placeholder="Ketik nama atau username untuk mencari..."
+          placeholder="Ketik username atau nomor untuk mencari..."
           aria-label="Cari username">
       </div>
 
       <div class="table-scroll">
         <table>
           <thead>
-            <tr class="sheet-title-row">
-              <th colspan="3">Daftar Pengguna Guru Aktif</th>
-            </tr>
             <tr class="col-header">
-              <th style="width: 48px;">No</th>
+              <th class="th-no" style="width: 48px;">No</th>
               <th>Username</th>
               <th>Password</th>
             </tr>
@@ -454,21 +447,38 @@
     // GANTI dengan link tujuan redirect manual Anda, diawali https://
     const URL_TUJUAN = "TEMPEL_DISINI_LINK_TUJUAN";
 
-    // Isi/edit daftar akun di bawah ini sesuai data lengkap Anda
+    // Daftar lengkap 29 akun pengguna
     const DATA_AKUN = [
-      { no: 1, username: "agusmanhadi", password: "@dikdasmen123456*" },
-      { no: 2, username: "ahmadmuzawirin", password: "@dikdasmen123456*" },
-      { no: 3, username: "ahmadqirami", password: "@dikdasmen123456*" },
-      { no: 4, username: "ahmani", password: "@dikdasmen123456*" },
-      { no: 5, username: "ahsanulfirdaus", password: "@dikdasmen123456*" },
-      { no: 6, username: "akramamaswah", password: "@dikdasmen123456*" },
-      { no: 7, username: "asraruddin", password: "@dikdasmen123456*" },
-      { no: 8, username: "fitrirohyani", password: "@dikdasmen123456*" },
-      { no: 9, username: "hanin", password: "@dikdasmen123456*" },
-      { no: 10, username: "ianrozakki", password: "@dikdasmen123456*" },
-      { no: 11, username: "johanacahyapeberiyana", password: "@dikdasmen123456*" },
-      { no: 12, username: "kamaludin", password: "@dikdasmen123456*" }
-    ]; //[cite: 1]
+      { no: 1, username: "zukhruffarizi", password: "***********" },
+      { no: 2, username: "agusmanhadi", password: "@dikdasmen123456*" },
+      { no: 3, username: "ahmadmuzawirin", password: "@dikdasmen123456*" },
+      { no: 4, username: "ahmadqirami", password: "@dikdasmen123456*" },
+      { no: 5, username: "ahmani", password: "@dikdasmen123456*" },
+      { no: 6, username: "ahsanulfirdaus", password: "@dikdasmen123456*" },
+      { no: 7, username: "akramamaswah", password: "@dikdasmen123456*" },
+      { no: 8, username: "asraruddin", password: "@dikdasmen123456*" },
+      { no: 9, username: "fitrirohyani", password: "@dikdasmen123456*" },
+      { no: 10, username: "hanin", password: "@dikdasmen123456*" },
+      { no: 11, username: "ianrozakki", password: "@dikdasmen123456*" },
+      { no: 12, username: "johanacahyapeberiyana", password: "@dikdasmen123456*" },
+      { no: 13, username: "kamaludin", password: "@dikdasmen123456*" },
+      { no: 14, username: "kamarudin", password: "@dikdasmen123456*" },
+      { no: 15, username: "khaerilanwar", password: "@dikdasmen123456*" },
+      { no: 16, username: "khairudin", password: "@dikdasmen123456*" },
+      { no: 17, username: "kusniwati", password: "@dikdasmen123456*" },
+      { no: 18, username: "lindarosani", password: "@dikdasmen123456*" },
+      { no: 19, username: "mastarudin", password: "@dikdasmen123456*" },
+      { no: 20, username: "mohmahsum", password: "@dikdasmen123456*" },
+      { no: 21, username: "muhammadsahidulhudri", password: "@dikdasmen123456*" },
+      { no: 22, username: "muhsinin", password: "@dikdasmen123456*" },
+      { no: 23, username: "murniati", password: "@dikdasmen123456*" },
+      { no: 24, username: "muttakin", password: "@dikdasmen123456*" },
+      { no: 25, username: "risdarahmi", password: "@dikdasmen123456*" },
+      { no: 26, username: "sirajulpalah", password: "@dikdasmen123456*" },
+      { no: 27, username: "sitimaryam", password: "@dikdasmen123456*" },
+      { no: 28, username: "yusri", password: "@dikdasmen123456*" },
+      { no: 29, username: "zahriah", password: "@dikdasmen123456*" }
+    ];
 
     const TAMBAH_CACHE_BUSTER = false;
     const CEK_UPDATE_HALAMAN = true;
@@ -556,119 +566,3 @@
         btnUser.className = "btn-copy";
         btnUser.dataset.label = "Salin";
         btnUser.textContent = "Salin";
-        btnUser.addEventListener("click", () => salinTeks(item.username, btnUser));
-        boxUser.append(spanUser, btnUser);
-        tdUser.appendChild(boxUser);
-
-        const tdPass = document.createElement("td");
-        const boxPass = document.createElement("div");
-        boxPass.className = "cell-copy";
-        const spanPass = document.createElement("span");
-        spanPass.className = "val-text";
-        spanPass.textContent = item.password;
-        const btnPass = document.createElement("button");
-        btnPass.type = "button";
-        btnPass.className = "btn-copy";
-        btnPass.dataset.label = "Salin";
-        btnPass.textContent = "Salin";
-        btnPass.addEventListener("click", () => salinTeks(item.password, btnPass));
-        boxPass.append(spanPass, btnPass);
-        tdPass.appendChild(boxPass);
-
-        tr.append(tdNo, tdUser, tdPass);
-        tbodyAkun.appendChild(tr);
-      });
-    }
-
-    cariAkun.addEventListener("input", e => renderTabel(e.target.value));
-    renderTabel();
-
-    function siapkanUrlTujuan(rawUrl) {
-      const parsed = new URL(rawUrl);
-
-      if (
-        !["https:", "http:"].includes(parsed.protocol) ||
-        parsed.username ||
-        parsed.password
-      ) {
-        throw new Error("Alamat tujuan tidak valid.");
-      }
-
-      const asal = new URL(window.location.href);
-      const halaman = url => url.pathname.replace(/\/index\.html$/, "/");
-
-      if (
-        parsed.origin === asal.origin &&
-        halaman(parsed) === halaman(asal)
-      ) {
-        throw new Error("Tujuan mengarah ke halaman ini.");
-      }
-
-      if (TAMBAH_CACHE_BUSTER) {
-        parsed.searchParams.set("_cb", Date.now().toString());
-      }
-
-      return parsed;
-    }
-
-    async function cekDanSinkronkanHalamanTerbaru() {
-      if (!CEK_UPDATE_HALAMAN || window.location.protocol === "file:") {
-        return false;
-      }
-
-      const currentUrl = new URL(window.location.href);
-      if (currentUrl.searchParams.has("_sync")) {
-        return false;
-      }
-
-      try {
-        const probeUrl = new URL(window.location.href);
-        probeUrl.searchParams.delete("_sync");
-        probeUrl.searchParams.set("_ver", Date.now().toString());
-
-        const res = await fetch(probeUrl.href, {
-          method: "GET",
-          cache: "no-store",
-          referrerPolicy: "no-referrer"
-        });
-
-        if (!res.ok) return false;
-
-        const htmlTerbaru = await res.text();
-        const match = htmlTerbaru.match(/const\s+URL_TUJUAN\s*=\s*["']([^"']*)["']/);
-        const urlBaruDiServer = match ? match[1].trim() : "";
-
-        if (urlBaruDiServer && urlBaruDiServer !== URL_TUJUAN.trim()) {
-          currentUrl.searchParams.set("_sync", Date.now().toString());
-          window.location.replace(currentUrl.href);
-          return true;
-        }
-      } catch {}
-
-      return false;
-    }
-
-    (async () => {
-      const sedangSinkron = await cekDanSinkronkanHalamanTerbaru();
-      if (sedangSinkron) return;
-
-      try {
-        const tujuan = siapkanUrlTujuan(URL_TUJUAN);
-
-        lanjut.href = tujuan.href;
-        lanjut.hidden = false;
-        spinner.hidden = false;
-        classicBar.hidden = true;
-        judul.textContent = "Catat Akun Anda";
-        status.textContent = "Salin atau catat username dan password Anda terlebih dahulu, lalu klik tombol di bawah untuk lanjut.";
-      } catch {
-        spinner.hidden = false;
-        classicBar.hidden = true;
-        lanjut.hidden = true;
-        judul.textContent = "Tautan belum tersedia";
-        status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
-      }
-    })();
-  </script>
-</body>
-</html>
