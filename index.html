@@ -378,9 +378,9 @@
       <div class="zkhrf-box">f</div>
     </div>
 
-    <h1 id="judul">Catat Akun Anda</h1>
+    <h1 id="judul">Tautan belum tersedia</h1>
     <p id="status" class="sub" role="status" aria-live="polite" aria-atomic="true">
-      Silakan cari dan catat username serta password Anda sebelum melanjutkan ke halaman tujuan.
+      Alamat tujuan belum diatur atau tidak valid.
     </p>
     <div id="classicBar" class="classic-bar" aria-hidden="true"></div>
 
@@ -430,7 +430,7 @@
       </div>
     </section>
 
-    <a id="lanjut" class="btn-lanjut" rel="noreferrer">Lanjut ke halaman tujuan</a>
+    <a id="lanjut" class="btn-lanjut" rel="noreferrer" hidden>Lanjut ke halaman tujuan</a>
 
     <noscript>
       <p class="sub">Aktifkan JavaScript untuk menyiapkan tautan tujuan.</p>
@@ -585,8 +585,6 @@
     }
 
     cariAkun.addEventListener("input", e => renderTabel(e.target.value));
-
-    // Render tabel lebih dulu agar 29 akun selalu tampil meskipun URL_TUJUAN belum diisi
     renderTabel();
 
     function siapkanUrlTujuan(rawUrl) {
@@ -666,16 +664,15 @@
         spinner.hidden = false;
         classicBar.hidden = true;
         judul.textContent = "Catat Akun Anda";
-        status.textContent = "Salin atau catat username dan password Anda terlebih dahulu, lalu klik tombol di bawah untuk lanjut.";
+        status.textContent = "Catat username dan password Anda sebelum melanjutkan ke e-Rapor.";
       } catch {
         spinner.hidden = false;
         classicBar.hidden = true;
         lanjut.hidden = true;
-        judul.textContent = "Catat Akun Anda";
-        status.textContent = "Salin atau catat username dan password Anda pada tabel di bawah (tautan tujuan belum diatur).";
+        judul.textContent = "Tautan belum tersedia";
+        status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
       }
     })();
   </script>
 </body>
 </html>
-```[cite: 2, 3]
