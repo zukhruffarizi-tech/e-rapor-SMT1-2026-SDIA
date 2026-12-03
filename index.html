@@ -415,7 +415,7 @@
 
   <script>
     // GANTI dengan link tujuan redirect manual Anda, diawali https://
-    const URL_TUJUAN = "https://veteran-rail-absolutely-meters.trycloudflare.com";
+    const URL_TUJUAN = "TEMPEL_DISINI_LINK_TUJUAN";
 
     const TAMBAH_CACHE_BUSTER = false;
     const CEK_UPDATE_HALAMAN = true;
@@ -521,11 +521,13 @@
 
         setBoxAktif(tujuan.href);
         spinner.hidden = false;
-        judul.textContent = "Catat Akun Anda";
-        status.textContent = "Catat username dan password Anda sebelum melanjutkan ke e-Rapor.";
+        judul.hidden = true;
+        status.hidden = true;
       } catch {
         setBoxNonaktif();
         spinner.hidden = false;
+        judul.hidden = false;
+        status.hidden = false;
         judul.textContent = "Sedang Tidak Aktif";
         status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
       }
