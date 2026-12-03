@@ -87,41 +87,10 @@
       }
     }
 
-    .judul-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
     h1 {
       font-size: 20px;
       line-height: 1.3;
-    }
-
-    .status-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: #ef4444;
-      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65);
-      animation: kedipMerah 1.3s ease-in-out infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes kedipMerah {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65);
-      }
-      50% {
-        opacity: 0.35;
-        transform: scale(0.85);
-        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
-      }
+      margin-bottom: 8px;
     }
 
     p.sub {
@@ -319,8 +288,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .zkhrf-box,
-      .status-dot {
+      .zkhrf-box {
         animation: none;
       }
     }
@@ -337,10 +305,7 @@
       <div class="zkhrf-box">f</div>
     </div>
 
-    <div class="judul-wrap">
-      <h1 id="judul">Aplikasi e-Rapor sedang tidak aktif</h1>
-      <span id="dotTidakAktif" class="status-dot" aria-hidden="true"></span>
-    </div>
+    <h1 id="judul">Aplikasi e-Rapor sedang tidak aktif</h1>
 
     <p id="status" class="sub" role="status" aria-live="polite" aria-atomic="true">
       Alamat tujuan belum diatur atau tidak valid.
@@ -428,7 +393,6 @@
     const CEK_UPDATE_HALAMAN = true;
 
     const judul = document.getElementById("judul");
-    const dotTidakAktif = document.getElementById("dotTidakAktif");
     const status = document.getElementById("status");
     const spinner = document.getElementById("spinner");
     const lanjut = document.getElementById("lanjut");
@@ -507,12 +471,10 @@
 
         lanjut.href = tujuan.href;
         lanjut.hidden = false;
-        dotTidakAktif.hidden = true;
         spinner.hidden = false;
         judul.textContent = "Catat Akun Anda";
         status.textContent = "Catat username dan password Anda sebelum melanjutkan ke e-Rapor.";
       } catch {
-        dotTidakAktif.hidden = false;
         spinner.hidden = false;
         lanjut.hidden = true;
         judul.textContent = "Aplikasi e-Rapor sedang tidak aktif";
