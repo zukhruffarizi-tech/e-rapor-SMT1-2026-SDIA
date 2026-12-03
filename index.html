@@ -185,7 +185,7 @@
       display: block;
     }
 
-    /* Live View di pojok kanan header Microsoft 365 dengan kedip samar dan lambat */
+    /* Live View: teks tetap tajam, bayangan sekitarnya berdenyut dengan tempo sedang */
     .live-view-link {
       display: inline-flex;
       align-items: center;
@@ -194,25 +194,24 @@
       font-weight: 600;
       text-decoration: none;
       white-space: nowrap;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      animation: kedipSamarPelan 3.8s ease-in-out infinite;
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 0 0 rgba(187, 247, 208, 0.35);
+      animation: bayanganSedang 2.2s ease-in-out infinite;
       transition: background 0.15s ease;
     }
 
     .live-view-link:hover {
-      background: rgba(255, 255, 255, 0.22);
-      animation-play-state: paused;
-      opacity: 1;
+      background: rgba(255, 255, 255, 0.24);
     }
 
-    @keyframes kedipSamarPelan {
+    @keyframes bayanganSedang {
       0%, 100% {
-        opacity: 0.95;
+        box-shadow: 0 0 0 0 rgba(187, 247, 208, 0.14);
       }
       50% {
-        opacity: 0.58;
+        box-shadow: 0 0 10px 3px rgba(187, 247, 208, 0.45);
       }
     }
 
@@ -384,7 +383,7 @@
             <rect x="2" y="5" width="11" height="14" rx="1.5" fill="#107c41"/>
             <path d="M5.2 8.5h1.6l1.1 2.1 1.1-2.1h1.6L8.7 12l1.9 3.5H9l-1.1-2.2-1.1 2.2H5.2L7.1 12 5.2 8.5z" fill="#ffffff"/>
           </svg>
-          <span>Microsoft 365</span>
+          <span>Excel 365</span>
         </div>
 
         <a
