@@ -263,23 +263,45 @@
       white-space: nowrap;
     }
 
-    .btn-lanjut {
-      display: inline-block;
-      padding: 11px 20px;
+    /* Box Lanjut ke e-Rapor */
+    .box-erapor {
+      display: block;
+      width: 100%;
+      padding: 13px 20px;
       border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.2s ease, transform 0.15s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Kondisi belum ada link / tidak valid (abu-abu & unclickable) */
+    .box-erapor.is-disabled {
+      background: #e2e8f0;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+      cursor: not-allowed;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Kondisi link sudah valid (aktif & clickable) */
+    .box-erapor.is-active {
       background: #1d4ed8;
       color: #ffffff;
-      font-weight: 600;
-      font-size: 13.5px;
-      text-decoration: none;
-      transition: background 0.2s ease, transform 0.15s ease;
+      border: 1px solid #1d4ed8;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.24);
     }
 
-    .btn-lanjut:hover {
+    .box-erapor.is-active:hover {
       background: #1e40af;
+      border-color: #1e40af;
     }
 
-    .btn-lanjut:active {
+    .box-erapor.is-active:active {
       transform: scale(0.99);
     }
 
@@ -378,7 +400,13 @@
       </div>
     </section>
 
-    <a id="lanjut" class="btn-lanjut" rel="noreferrer" hidden>Lanjut ke halaman tujuan</a>
+    <a
+      id="lanjut"
+      class="box-erapor is-disabled"
+      role="button"
+      tabindex="-1"
+      aria-disabled="true"
+      rel="noreferrer">Lanjut ke e-Rapor</a>
 
     <noscript>
       <p class="sub">Aktifkan JavaScript untuk menyiapkan tautan tujuan.</p>
@@ -396,6 +424,28 @@
     const status = document.getElementById("status");
     const spinner = document.getElementById("spinner");
     const lanjut = document.getElementById("lanjut");
+
+    function setBoxNonaktif() {
+      lanjut.removeAttribute("href");
+      lanjut.setAttribute("aria-disabled", "true");
+      lanjut.setAttribute("tabindex", "-1");
+      lanjut.classList.remove("is-active");
+      lanjut.classList.add("is-disabled");
+    }
+
+    function setBoxAktif(urlHref) {
+      lanjut.href = urlHref;
+      lanjut.setAttribute("aria-disabled", "false");
+      lanjut.removeAttribute("tabindex");
+      lanjut.classList.remove("is-disabled");
+      lanjut.classList.add("is-active");
+    }
+
+    lanjut.addEventListener("click", (e) => {
+      if (lanjut.getAttribute("aria-disabled") === "true" || !lanjut.href) {
+        e.preventDefault();
+      }
+    });
 
     function siapkanUrlTujuan(rawUrl) {
       const parsed = new URL(rawUrl);
@@ -469,14 +519,13 @@
       try {
         const tujuan = siapkanUrlTujuan(URL_TUJUAN);
 
-        lanjut.href = tujuan.href;
-        lanjut.hidden = false;
+        setBoxAktif(tujuan.href);
         spinner.hidden = false;
         judul.textContent = "Catat Akun Anda";
         status.textContent = "Catat username dan password Anda sebelum melanjutkan ke e-Rapor.";
       } catch {
+        setBoxNonaktif();
         spinner.hidden = false;
-        lanjut.hidden = true;
         judul.textContent = "Aplikasi e-Rapor sedang tidak aktif";
         status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
       }
