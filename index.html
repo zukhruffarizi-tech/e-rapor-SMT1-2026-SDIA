@@ -37,7 +37,6 @@
       box-shadow: 0 12px 40px rgba(23, 32, 51, 0.08);
     }
 
-    /* 5 kotak huruf Z K H R F dengan gradasi satu warna (biru) */
     .zkhrf-loader {
       display: flex;
       justify-content: center;
@@ -100,7 +99,6 @@
       margin-bottom: 14px;
     }
 
-    /* Efek loading klasik: garis bar berjalan di bawah status */
     .classic-bar {
       width: 180px;
       height: 5px;
@@ -126,7 +124,6 @@
       100% { transform: translateX(250%); }
     }
 
-    /* Bingkai bergaya Microsoft Excel / Microsoft 365 */
     .excel-panel {
       margin: 14px 0 20px;
       border: 1px solid #cbd5e1;
@@ -280,7 +277,6 @@
       color: #ffffff;
     }
 
-    /* Bar tab sheet & footer nuansa Microsoft 365 */
     .sheet-bar {
       display: flex;
       align-items: center;
@@ -388,7 +384,6 @@
     </p>
     <div id="classicBar" class="classic-bar" aria-hidden="true"></div>
 
-    <!-- Tabel HTML dengan nuansa Microsoft Excel & Microsoft 365 -->
     <section class="excel-panel" aria-label="Daftar Akun Pengguna">
       <div class="excel-topbar">
         <div class="excel-topbar-left">
@@ -435,7 +430,6 @@
       </div>
     </section>
 
-    <!-- Tombol redirect manual -->
     <a id="lanjut" class="btn-lanjut" rel="noreferrer">Lanjut ke halaman tujuan</a>
 
     <noscript>
@@ -566,3 +560,122 @@
         btnUser.className = "btn-copy";
         btnUser.dataset.label = "Salin";
         btnUser.textContent = "Salin";
+        btnUser.addEventListener("click", () => salinTeks(item.username, btnUser));
+        boxUser.append(spanUser, btnUser);
+        tdUser.appendChild(boxUser);
+
+        const tdPass = document.createElement("td");
+        const boxPass = document.createElement("div");
+        boxPass.className = "cell-copy";
+        const spanPass = document.createElement("span");
+        spanPass.className = "val-text";
+        spanPass.textContent = item.password;
+        const btnPass = document.createElement("button");
+        btnPass.type = "button";
+        btnPass.className = "btn-copy";
+        btnPass.dataset.label = "Salin";
+        btnPass.textContent = "Salin";
+        btnPass.addEventListener("click", () => salinTeks(item.password, btnPass));
+        boxPass.append(spanPass, btnPass);
+        tdPass.appendChild(boxPass);
+
+        tr.append(tdNo, tdUser, tdPass);
+        tbodyAkun.appendChild(tr);
+      });
+    }
+
+    cariAkun.addEventListener("input", e => renderTabel(e.target.value));
+
+    // Render tabel lebih dulu agar 29 akun selalu tampil meskipun URL_TUJUAN belum diisi
+    renderTabel();
+
+    function siapkanUrlTujuan(rawUrl) {
+      const parsed = new URL(rawUrl);
+
+      if (
+        !["https:", "http:"].includes(parsed.protocol) ||
+        parsed.username ||
+        parsed.password
+      ) {
+        throw new Error("Alamat tujuan tidak valid.");
+      }
+
+      const asal = new URL(window.location.href);
+      const halaman = url => url.pathname.replace(/\/index\.html$/, "/");
+
+      if (
+        parsed.origin === asal.origin &&
+        halaman(parsed) === halaman(asal)
+      ) {
+        throw new Error("Tujuan mengarah ke halaman ini.");
+      }
+
+      if (TAMBAH_CACHE_BUSTER) {
+        parsed.searchParams.set("_cb", Date.now().toString());
+      }
+
+      return parsed;
+    }
+
+    async function cekDanSinkronkanHalamanTerbaru() {
+      if (!CEK_UPDATE_HALAMAN || window.location.protocol === "file:") {
+        return false;
+      }
+
+      const currentUrl = new URL(window.location.href);
+      if (currentUrl.searchParams.has("_sync")) {
+        return false;
+      }
+
+      try {
+        const probeUrl = new URL(window.location.href);
+        probeUrl.searchParams.delete("_sync");
+        probeUrl.searchParams.set("_ver", Date.now().toString());
+
+        const res = await fetch(probeUrl.href, {
+          method: "GET",
+          cache: "no-store",
+          referrerPolicy: "no-referrer"
+        });
+
+        if (!res.ok) return false;
+
+        const htmlTerbaru = await res.text();
+        const match = htmlTerbaru.match(/const\s+URL_TUJUAN\s*=\s*["']([^"']*)["']/);
+        const urlBaruDiServer = match ? match[1].trim() : "";
+
+        if (urlBaruDiServer && urlBaruDiServer !== URL_TUJUAN.trim()) {
+          currentUrl.searchParams.set("_sync", Date.now().toString());
+          window.location.replace(currentUrl.href);
+          return true;
+        }
+      } catch {}
+
+      return false;
+    }
+
+    (async () => {
+      const sedangSinkron = await cekDanSinkronkanHalamanTerbaru();
+      if (sedangSinkron) return;
+
+      try {
+        const tujuan = siapkanUrlTujuan(URL_TUJUAN);
+
+        lanjut.href = tujuan.href;
+        lanjut.hidden = false;
+        spinner.hidden = false;
+        classicBar.hidden = true;
+        judul.textContent = "Catat Akun Anda";
+        status.textContent = "Salin atau catat username dan password Anda terlebih dahulu, lalu klik tombol di bawah untuk lanjut.";
+      } catch {
+        spinner.hidden = false;
+        classicBar.hidden = true;
+        lanjut.hidden = true;
+        judul.textContent = "Catat Akun Anda";
+        status.textContent = "Salin atau catat username dan password Anda pada tabel di bawah (tautan tujuan belum diatur).";
+      }
+    })();
+  </script>
+</body>
+</html>
+```[cite: 2, 3]
