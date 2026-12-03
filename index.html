@@ -128,33 +128,7 @@
       color: #475569;
       font-size: 13.5px;
       line-height: 1.5;
-      margin-bottom: 12px;
-    }
-
-    /* Garis loading dikecilkan, tetap tampil */
-    .classic-bar {
-      width: 110px;
-      height: 4px;
-      margin: 0 auto 14px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .classic-bar::before {
-      content: "";
-      display: block;
-      width: 45%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
-      animation: jalanBar 1.35s ease-in-out infinite;
-    }
-
-    @keyframes jalanBar {
-      0%   { transform: translateX(-110%); }
-      50%  { transform: translateX(130%); }
-      100% { transform: translateX(250%); }
+      margin-bottom: 14px;
     }
 
     .excel-panel {
@@ -346,7 +320,6 @@
 
     @media (prefers-reduced-motion: reduce) {
       .zkhrf-box,
-      .classic-bar::before,
       .status-dot {
         animation: none;
       }
@@ -372,7 +345,6 @@
     <p id="status" class="sub" role="status" aria-live="polite" aria-atomic="true">
       Alamat tujuan belum diatur atau tidak valid.
     </p>
-    <div id="classicBar" class="classic-bar" aria-hidden="true"></div>
 
     <section class="excel-panel" aria-label="Daftar Akun Pengguna">
       <div class="excel-topbar">
@@ -459,7 +431,6 @@
     const dotTidakAktif = document.getElementById("dotTidakAktif");
     const status = document.getElementById("status");
     const spinner = document.getElementById("spinner");
-    const classicBar = document.getElementById("classicBar");
     const lanjut = document.getElementById("lanjut");
 
     function siapkanUrlTujuan(rawUrl) {
@@ -538,13 +509,11 @@
         lanjut.hidden = false;
         dotTidakAktif.hidden = true;
         spinner.hidden = false;
-        classicBar.hidden = false;
         judul.textContent = "Catat Akun Anda";
         status.textContent = "Catat username dan password Anda sebelum melanjutkan ke e-Rapor.";
       } catch {
         dotTidakAktif.hidden = false;
         spinner.hidden = false;
-        classicBar.hidden = false;
         lanjut.hidden = true;
         judul.textContent = "Aplikasi e-Rapor sedang tidak aktif";
         status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
