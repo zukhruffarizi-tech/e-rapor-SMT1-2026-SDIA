@@ -27,7 +27,6 @@
       font-family: system-ui, -apple-system, sans-serif;
     }
 
-    /* Pojok kiri atas website (di luar box putih) */
     .top-corner {
       position: fixed;
       top: 14px;
@@ -73,18 +72,10 @@
     }
 
     @keyframes jiggleHalus {
-      0%, 100% {
-        transform: translate(0, 0) rotate(0deg);
-      }
-      25% {
-        transform: translate(1.5px, -1px) rotate(4deg);
-      }
-      50% {
-        transform: translate(0, 0) rotate(0deg);
-      }
-      75% {
-        transform: translate(-1.5px, 1px) rotate(-4deg);
-      }
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(1.5px, -1px) rotate(4deg); }
+      50% { transform: translate(0, 0) rotate(0deg); }
+      75% { transform: translate(-1.5px, 1px) rotate(-4deg); }
     }
 
     .card {
@@ -100,47 +91,22 @@
     h1 {
       font-size: 20px;
       line-height: 1.3;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     p.sub {
       color: #475569;
       font-size: 13.5px;
       line-height: 1.5;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
-    .attention-box {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      margin-bottom: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #78350f;
+    .attention-text {
+      color: #b45309;
       font-size: 12.5px;
+      font-weight: 600;
       line-height: 1.45;
-      text-align: left;
-    }
-
-    .attention-icon {
-      flex-shrink: 0;
-      margin-top: 1px;
-      color: #d97706;
-    }
-
-    .attention-icon svg {
-      width: 16px;
-      height: 16px;
-      display: block;
-    }
-
-    .attention-text strong {
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.2px;
+      margin-bottom: 12px;
     }
 
     .box-erapor {
@@ -153,34 +119,28 @@
       font-size: 14px;
       text-decoration: none;
       text-align: center;
-      transition: background 0.2s ease, transform 0.15s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .box-erapor.is-disabled {
-      background: #e2e8f0;
-      color: #64748b;
-      border: 1px solid #cbd5e1;
-      cursor: not-allowed;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .box-erapor.is-active {
       background: #1d4ed8;
       color: #ffffff;
       border: 1px solid #1d4ed8;
       cursor: pointer;
-      pointer-events: auto;
       box-shadow: 0 6px 16px rgba(29, 78, 216, 0.24);
+      transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .box-erapor.is-active:hover {
+    .box-erapor:hover {
       background: #1e40af;
       border-color: #1e40af;
     }
 
-    .box-erapor.is-active:active {
+    .box-erapor:active {
       transform: scale(0.99);
+    }
+
+    .box-erapor.is-inactive {
+      background: #e2e8f0;
+      color: #475569;
+      border-color: #cbd5e1;
+      box-shadow: none;
     }
 
     .excel-panel {
@@ -281,7 +241,6 @@
       word-break: break-word;
     }
 
-    /* Scrollbar horizontal ala Excel Web */
     .excel-hscroll-track {
       display: flex;
       align-items: center;
@@ -308,7 +267,6 @@
       background: #8a8886;
     }
 
-    /* Bar tab sheet ala Excel Web */
     .excel-sheet-bar {
       display: flex;
       align-items: center;
@@ -363,7 +321,6 @@
       font-size: 12px;
       font-weight: 400;
       cursor: pointer;
-      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
     .sheet-tab-btn:hover {
@@ -389,7 +346,6 @@
       display: block;
     }
 
-    /* Status bar ala Excel Web */
     .excel-statusbar {
       display: flex;
       flex-wrap: wrap;
@@ -415,7 +371,6 @@
       border-radius: 4px;
       background: #e6f4ec;
       border: 1px solid #b7dfc8;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .live-view-link:hover {
@@ -430,4 +385,384 @@
       display: block;
     }
 
-    /* Bar hitam terpisah untuk Microsoft & sdislamas-sunnah@
+    .excel-account-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      background: #1f2328;
+      color: #f3f4f6;
+      font-size: 11px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .ms-squares {
+      display: inline-grid;
+      grid-template-columns: repeat(2, 4.5px);
+      gap: 1.5px;
+      flex-shrink: 0;
+    }
+
+    .ms-squares span {
+      width: 4.5px;
+      height: 4.5px;
+      display: block;
+    }
+    .ms-squares span:nth-child(1) { background: #f25022; }
+    .ms-squares span:nth-child(2) { background: #7fba00; }
+    .ms-squares span:nth-child(3) { background: #00a4ef; }
+    .ms-squares span:nth-child(4) { background: #ffb900; }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .zkhrf-box { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-corner">
+    <div id="spinner" class="zkhrf-loader" aria-hidden="true">
+      <div class="zkhrf-box">z</div>
+      <div class="zkhrf-box">k</div>
+      <div class="zkhrf-box">h</div>
+      <div class="zkhrf-box">r</div>
+      <div class="zkhrf-box">f</div>
+    </div>
+    <span class="redirect-tag">redirect link</span>
+  </div>
+
+  <main class="card">
+    <h1 id="judul">Sedang Tidak Aktif</h1>
+
+    <p id="status" class="sub" role="status" aria-live="polite" aria-atomic="true">
+      Alamat tujuan belum diatur atau tidak valid.
+    </p>
+
+    <p class="attention-text">
+      Attention, ada nama siswa LKSA dan SD-Asyatibi, jangan sampai salah input
+    </p>
+
+    <a
+      id="lanjut"
+      href="#erapor"
+      class="box-erapor is-inactive"
+      rel="noreferrer">e-Rapor</a>
+
+    <section class="excel-panel" aria-label="Daftar Akun Pengguna">
+      <div class="excel-topbar">
+        <div class="excel-topbar-left">
+          <svg class="excel-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="18" rx="2.5" fill="#21a366"/>
+            <path d="M13 3h9v5h-9V3zm0 5h9v5h-9V8zm0 5h9v8h-9v-8z" fill="#185c37"/>
+            <path d="M13 8h9v5h-9V8zm0 5h9v4h-9v-4z" fill="#107c41"/>
+            <path d="M13 3h9v5h-9V3z" fill="#33c481"/>
+            <rect x="2" y="5" width="11" height="14" rx="1.5" fill="#107c41"/>
+            <path d="M5.2 8.5h1.6l1.1 2.1 1.1-2.1h1.6L8.7 12l1.9 3.5H9l-1.1-2.2-1.1 2.2H5.2L7.1 12 5.2 8.5z" fill="#ffffff"/>
+          </svg>
+          <span>Excel 365</span>
+        </div>
+      </div>
+
+      <div id="tableScroll" class="table-scroll">
+        <table>
+          <thead id="theadSheet">
+            <tr class="col-header">
+              <th class="th-no" style="width: 42px;">No</th>
+              <th>Username</th>
+              <th>Password</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyAkun">
+            <tr><td class="col-no">1</td><td><span class="val-text">zukhruffarizi</span></td><td><span class="val-text">***********</span></td></tr>
+            <tr><td class="col-no">2</td><td><span class="val-text">agusmanhadi</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">3</td><td><span class="val-text">ahmadmuzawirin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">4</td><td><span class="val-text">ahmadqirami</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">5</td><td><span class="val-text">ahmani</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">6</td><td><span class="val-text">ahsanulfirdaus</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">7</td><td><span class="val-text">akramamaswah</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">8</td><td><span class="val-text">asraruddin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">9</td><td><span class="val-text">fitrirohyani</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">10</td><td><span class="val-text">hanin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">11</td><td><span class="val-text">ianrozakki</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">12</td><td><span class="val-text">johanacahyapeberiyana</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">13</td><td><span class="val-text">kamaludin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">14</td><td><span class="val-text">kamarudin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">15</td><td><span class="val-text">khaerilanwar</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">16</td><td><span class="val-text">khairudin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">17</td><td><span class="val-text">kusniwati</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">18</td><td><span class="val-text">lindarosani</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">19</td><td><span class="val-text">mastarudin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">20</td><td><span class="val-text">mohmahsum</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">21</td><td><span class="val-text">muhammadsahidulhudri</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">22</td><td><span class="val-text">muhsinin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">23</td><td><span class="val-text">murniati</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">24</td><td><span class="val-text">muttakin</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">25</td><td><span class="val-text">risdarahmi</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">26</td><td><span class="val-text">sirajulpalah</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">27</td><td><span class="val-text">sitimaryam</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">28</td><td><span class="val-text">yusri</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+            <tr><td class="col-no">29</td><td><span class="val-text">zahriah</span></td><td><span class="val-text">@dikdasmen123456*</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="excel-hscroll-track" aria-hidden="true">
+        <span class="excel-hscroll-arrow"></span>
+        <span class="excel-hscroll-thumb"></span>
+      </div>
+
+      <div class="excel-sheet-bar" role="tablist" aria-label="Daftar Sheet">
+        <div class="sheet-nav-icons" aria-hidden="true">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M7.5 2.5L4 6l3.5 3.5"/>
+          </svg>
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M4.5 2.5L8 6l-3.5 3.5"/>
+          </svg>
+          <svg class="sheet-list-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M2 3.2h8M2 6h8M2 8.8h8"/>
+          </svg>
+        </div>
+
+        <div class="sheet-tabs">
+          <button
+            type="button"
+            id="tabAkunGuru"
+            class="sheet-tab-btn is-active"
+            role="tab"
+            aria-selected="true">Akun Guru</button>
+          <button
+            type="button"
+            id="tabWebService"
+            class="sheet-tab-btn"
+            role="tab"
+            aria-selected="false">web service</button>
+        </div>
+
+        <span class="sheet-add-icon" aria-hidden="true">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M6 2v8M2 6h8"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="excel-statusbar">
+        <span>Workbook Statistics</span>
+        <a
+          href="https://1drv.ms/x/c/37CCA32F05CE2BF9/IQBlbKywqCyNTbmZ9zLxPjYBAQ8TOFTSQG2JBKXAv5XscN0?e=9pvbwP"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="live-view-link"
+          title="Edit langsung di OneDrive Live View">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35">
+            <path d="M8.4 2.1l1.5 1.5-5.6 5.6H2.8V7.7l5.6-5.6z"/>
+          </svg>
+          <span>Edit • Live View</span>
+        </a>
+      </div>
+
+      <div class="excel-account-bar">
+        <span class="ms-squares" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span>Microsoft</span>
+        <span>• sdislamas-sunnah@outlook.com</span>
+      </div>
+    </section>
+
+    <noscript>
+      <p class="sub">Aktifkan JavaScript untuk menyiapkan tautan tujuan.</p>
+    </noscript>
+  </main>
+
+  <script>
+    // GANTI dengan link tujuan redirect manual Anda, diawali https://
+    const URL_TUJUAN = "Tempel_Link_Disini";
+
+    const TAMBAH_CACHE_BUSTER = false;
+    const CEK_UPDATE_HALAMAN = true;
+
+    const judul = document.getElementById("judul");
+    const status = document.getElementById("status");
+    const lanjut = document.getElementById("lanjut");
+    const tabAkunGuru = document.getElementById("tabAkunGuru");
+    const tabWebService = document.getElementById("tabWebService");
+    const theadSheet = document.getElementById("theadSheet");
+    const tbodyAkun = document.getElementById("tbodyAkun");
+    const tableScroll = document.getElementById("tableScroll");
+
+    let tujuanAktif = "";
+
+    const htmlAkunGuruHead = `
+      <tr class="col-header">
+        <th class="th-no" style="width: 42px;">No</th>
+        <th>Username</th>
+        <th>Password</th>
+      </tr>
+    `;
+
+    const htmlAkunGuruBody = tbodyAkun.innerHTML;
+
+    const htmlWebServiceHead = `
+      <tr class="col-header">
+        <th class="th-no" style="width: 42px;">Baris</th>
+        <th colspan="2">Konfigurasi &amp; App.php</th>
+      </tr>
+    `;
+
+    const barisWebService = [
+      [1, ""],
+      [2, "NPSN          : 50220328"],
+      [3, "Key           : CFe6cV8oyHBb1Ec"],
+      [4, "Tunnel        : cloudflared tunnel --url http://localhost:8535/"],
+      [5, ""],
+      [6, "<?php"],
+      [7, ""],
+      [8, "namespace Config;"],
+      [9, ""],
+      [10, "use CodeIgniter\\Config\\BaseConfig;"],
+      [11, ""],
+      [12, "class App extends BaseConfig"],
+      [13, "{"],
+      [14, "    /**"],
+      [15, "     * --------------------------------------------------------------------"],
+      [16, "     * Base Site URL"],
+      [17, "     * --------------------------------------------------------------------"],
+      [18, "     *"],
+      [19, "     * URL to your CodeIgniter root. Typically, this will be your base URL,"],
+      [20, "     * WITH a trailing slash:"],
+      [21, "     *"],
+      [22, "     * E.g., http://example.com/"],
+      [23, "     */"],
+      [24, "    public string $baseURL = BASE;"]
+    ];
+
+    const htmlWebServiceBody = barisWebService
+      .map(([no, teks]) => {
+        const aman = teks
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        return `<tr><td class="col-no">${no}</td><td colspan="2"><span class="ws-code-cell">${aman}</span></td></tr>`;
+      })
+      .join("");
+
+    function aktifkanSheet(namaSheet) {
+      const isWs = namaSheet === "ws";
+
+      tabAkunGuru.classList.toggle("is-active", !isWs);
+      tabAkunGuru.setAttribute("aria-selected", String(!isWs));
+
+      tabWebService.classList.toggle("is-active", isWs);
+      tabWebService.setAttribute("aria-selected", String(isWs));
+
+      theadSheet.innerHTML = isWs ? htmlWebServiceHead : htmlAkunGuruHead;
+      tbodyAkun.innerHTML = isWs ? htmlWebServiceBody : htmlAkunGuruBody;
+      tableScroll.scrollTop = 0;
+    }
+
+    tabAkunGuru.addEventListener("click", () => aktifkanSheet("akun"));
+    tabWebService.addEventListener("click", () => aktifkanSheet("ws"));
+
+    lanjut.addEventListener("click", (e) => {
+      if (!tujuanAktif) {
+        e.preventDefault();
+        alert("Link tujuan e-Rapor belum diatur. Silakan isi URL_TUJUAN terlebih dahulu.");
+      }
+    });
+
+    function siapkanUrlTujuan(rawUrl) {
+      const parsed = new URL(rawUrl);
+
+      if (
+        !["https:", "http:"].includes(parsed.protocol) ||
+        parsed.username ||
+        parsed.password
+      ) {
+        throw new Error("Alamat tujuan tidak valid.");
+      }
+
+      const asal = new URL(window.location.href);
+      const halaman = url => url.pathname.replace(/\/index\.html$/, "/");
+
+      if (
+        parsed.origin === asal.origin &&
+        halaman(parsed) === halaman(asal)
+      ) {
+        throw new Error("Tujuan mengarah ke halaman ini.");
+      }
+
+      if (TAMBAH_CACHE_BUSTER) {
+        parsed.searchParams.set("_cb", Date.now().toString());
+      }
+
+      return parsed;
+    }
+
+    async function cekDanSinkronkanHalamanTerbaru() {
+      if (!CEK_UPDATE_HALAMAN || window.location.protocol === "file:") {
+        return false;
+      }
+
+      const currentUrl = new URL(window.location.href);
+      if (currentUrl.searchParams.has("_sync")) {
+        return false;
+      }
+
+      try {
+        const probeUrl = new URL(window.location.href);
+        probeUrl.searchParams.delete("_sync");
+        probeUrl.searchParams.set("_ver", Date.now().toString());
+
+        const res = await fetch(probeUrl.href, {
+          method: "GET",
+          cache: "no-store",
+          referrerPolicy: "no-referrer"
+        });
+
+        if (!res.ok) return false;
+
+        const htmlTerbaru = await res.text();
+        const match = htmlTerbaru.match(/const\s+URL_TUJUAN\s*=\s*["']([^"']*)["']/);
+        const urlBaruDiServer = match ? match[1].trim() : "";
+
+        if (urlBaruDiServer && urlBaruDiServer !== URL_TUJUAN.trim()) {
+          currentUrl.searchParams.set("_sync", Date.now().toString());
+          window.location.replace(currentUrl.href);
+          return true;
+        }
+      } catch {}
+
+      return false;
+    }
+
+    (async () => {
+      const sedangSinkron = await cekDanSinkronkanHalamanTerbaru();
+      if (sedangSinkron) return;
+
+      try {
+        const tujuan = siapkanUrlTujuan(URL_TUJUAN);
+        tujuanAktif = tujuan.href;
+        lanjut.href = tujuan.href;
+        lanjut.classList.remove("is-inactive");
+        judul.hidden = true;
+        status.hidden = true;
+      } catch {
+        tujuanAktif = "";
+        lanjut.href = "#erapor";
+        lanjut.classList.add("is-inactive");
+        judul.hidden = false;
+        status.hidden = false;
+        judul.textContent = "Sedang Tidak Aktif";
+        status.textContent = "Alamat tujuan belum diatur atau tidak valid.";
+      }
+    })();
+  </script>
+</body>
+</html>
